@@ -49,6 +49,11 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 [data-lnb] > div{padding:17px 0 14px;border-bottom:3px solid transparent;font-size:15px;font-weight:500;color:#5A6B7C;white-space:nowrap;cursor:pointer}
 [data-lnb] > div:hover{color:#2168B4}
 [data-lnb] > [data-on="1"]{border-bottom-color:#2168B4;font-weight:700;color:#2168B4}
+/* ── 긴 글 : 제목은 왼쪽, 본문은 오른쪽에 읽기 좋은 폭(한 줄 60자 안팎)으로 ── */
+[data-split]{display:grid;grid-template-columns:1fr 720px;gap:0 60px;align-items:start}
+[data-split] > :last-child{padding-top:var(--split-top,0)}
+[data-split] h2{text-wrap:balance !important}
+[data-read]{max-width:680px}
 /* ── 메인 섹션 제목 (공통) : 작은 영문 + 가운데 제목, 링크는 오른쪽 아래 ── */
 [data-sechead]{position:relative;text-align:center;margin-bottom:40px}
 [data-sechead] h2{margin:0;font-size:30px;font-weight:800;color:#17385E;letter-spacing:-0.4px}
@@ -101,6 +106,9 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [data-sechead] h2{font-size:23px}
   [data-secmore]{position:static;justify-content:center;margin-top:10px;font-size:13.5px}
   [data-programs]{grid-template-columns:1fr !important}
+  [data-split]{display:block}
+  [data-split] > :last-child{padding-top:0}
+  [data-pcbr]{display:none}
   /* 메인 퀵링크 */
   [style*="padding: 24px 26px; border-right"]{padding:18px 14px !important;gap:12px !important}
   /* 히어로 높이 */
@@ -131,8 +139,8 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [data-lnb] > div{flex:none;padding:14px 0 11px}
   /* 2열 표는 모바일에서 세로 스택 → 머리글 행은 숨기고 각 칸에 여백만 준다 */
   [data-thead]{display:none !important}
-  [style*="230px 1fr 1fr"]{grid-template-columns:1fr !important}
-  [style*="230px 1fr 1fr"] > div{border-left:0 !important}
+  [style*="290px 1fr 1fr"]{grid-template-columns:1fr !important}
+  [style*="290px 1fr 1fr"] > div{border-left:0 !important}
   [style*="205px 245px 1fr"]{grid-template-columns:1fr !important}
   [style*="205px 245px 1fr"] > div{border-left:0 !important}
   [style*="205px 245px 1fr"] > div + div{padding-top:0 !important}
@@ -311,7 +319,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
             <sc-if value="{{ fh.hasAnswer }}" hint-placeholder-val="{{ false }}">
               <div style="display:flex;gap:14px;align-items:flex-start;margin-top:10px">
                 <span style="flex:none;width:26px;height:26px;border-radius:50%;background:#E6F6F3;color:#2FA490;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">A</span>
-                <div style="flex:1;min-width:0;font-size:15px;line-height:1.8;color:#33414F;white-space:pre-line;text-wrap:pretty">{{ fh.a }}</div>
+                <div style="flex:1;min-width:0;font-size:15px;line-height:1.8;color:#33414F;white-space:pre-line;text-wrap:pretty;max-width:760px">{{ fh.a }}</div>
               </div>
             </sc-if>
           </div>
@@ -388,15 +396,19 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           <div style="font-size:21px;font-weight:700;line-height:1.6;letter-spacing:-0.3px;text-wrap:pretty">마음의 회복은 성장의 시작이며,<br>자신을 이해하는 것은 더 나은 삶을 향한 첫걸음입니다.</div>
           <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.22);font-size:14px;color:#C4D4E6">서울아동청소년상담센터</div>
         </div>
-        <div>
+        <div data-split style="--split-top:28px">
+          <div>
           <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:12px">{{ greetingEyebrow }}</div>
           <h2 style="margin:0 0 24px;font-size:28px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ greetingTitle }}</h2>
+          </div>
+          <div>
           <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:16px;text-wrap:pretty">
             <sc-for list="{{ greetingParas }}" as="gp" hint-placeholder-count="8">
               <p style="margin:0">{{ gp }}</p>
             </sc-for>
           </div>
           <div style="margin-top:28px;font-size:15px;font-weight:700;color:#17385E">서울아동청소년상담센터</div>
+          </div>
         </div>
       </div>
     </sc-if>
@@ -477,7 +489,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
                 <div style="font-size:13px;font-weight:800;color:{{ ex.fg }};margin-bottom:10px">{{ xo.title }}</div>
                 <div style="display:flex;flex-direction:column;gap:7px">
                   <sc-for list="{{ xo.items }}" as="xj" hint-placeholder-count="4">
-                    <div style="display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.65;color:#33414F"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:#B9CBDE;margin-top:9px"></span><span style="min-width:0;overflow-wrap:anywhere">{{ xj }}</span></div>
+                    <div style="display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.65;color:#33414F"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:#B9CBDE;margin-top:9px"></span><span style="min-width:0;max-width:820px;overflow-wrap:anywhere;text-wrap:pretty">{{ xj }}</span></div>
                   </sc-for>
                 </div>
               </div>
@@ -520,10 +532,16 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       <div style="background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:22px;padding:46px 44px;color:#FFFFFF;margin-bottom:38px">
         <h2 style="margin:0;font-size:30px;font-weight:800;line-height:1.45;letter-spacing:-0.5px;text-wrap:pretty">마음을 이해하고, 가능성을 발견하며,<br>함께 성장합니다.</h2>
       </div>
+      <div data-split style="--split-top:28px">
+        <div>
+          <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:12px">ABOUT US</div>
+          <h2 style="margin:0 0 24px;font-size:28px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px">서울아동청소년상담센터</h2>
+        </div>
       <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:18px;text-wrap:pretty">
         <sc-for list="{{ introParas }}" as="ip" hint-placeholder-count="4">
           <p style="margin:0">{{ ip }}</p>
         </sc-for>
+      </div>
       </div>
       <h3 style="margin:44px 0 18px;font-size:19px;font-weight:800;color:#17385E">센터가 하는 일</h3>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px">
@@ -669,7 +687,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 04 집중 프로그램 : 수정본 표(구분 / 프로그램 / 핵심 초점 / 주요 구성 요소) -->
     <sc-if value="{{ showIntensive }}" hint-placeholder-val="{{ false }}">
       <div>
-        <p style="margin:0 0 26px;font-size:16.5px;line-height:1.85;color:#33414F;text-wrap:pretty">아이가 겪는 어려움은 한 가지 방법만으로 풀리지 않습니다. 집중 프로그램은 평가와 상담·치료, 부모 지원을 특화 영역별로 묶어 제공합니다.</p>
+        <p style="margin:0 0 26px;font-size:16.5px;line-height:1.85;color:#33414F;text-wrap:pretty">아이가 겪는 어려움은 한 가지 방법만으로 풀리지 않습니다. <br data-pcbr>집중 프로그램은 평가와 상담·치료, 부모 지원을 특화 영역별로 묶어 제공합니다.</p>
         <div style="border:1px solid #DCE6EF;border-radius:16px;overflow:hidden">
           <div data-thead style="display:grid;grid-template-columns:130px 205px 245px 1fr;background:#17385E;color:#FFFFFF;font-size:14px;font-weight:800">
             <div style="padding:15px 12px;text-align:center">구분</div>
@@ -724,14 +742,14 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       <div>
         <div style="display:flex;flex-direction:column;gap:14px">
           <sc-for list="{{ processDetail }}" as="pd" hint-placeholder-count="5">
-            <div style="display:grid;grid-template-columns:340px 1fr;gap:18px;background:#FFFFFF;border:1px solid #DCE6EF;border-radius:16px;padding:24px 28px" style-hover="border-color:#3FB9A5">
+            <div style="display:grid;grid-template-columns:340px 1fr;gap:18px;align-items:center;background:#FFFFFF;border:1px solid #DCE6EF;border-radius:16px;padding:24px 28px" style-hover="border-color:#3FB9A5">
               <div style="display:flex;gap:18px;align-items:center">
                 <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#EAF3FB;color:#2168B4;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ pd.no }}</div>
                 <div>
                   <div style="font-size:16.5px;font-weight:800;color:#17385E;line-height:1.45;text-wrap:pretty">{{ pd.title }}</div>
                 </div>
               </div>
-              <p style="margin:0;font-size:15px;line-height:1.8;color:#33414F;text-wrap:pretty">{{ pd.desc }}</p>
+              <p style="margin:0;font-size:15px;line-height:1.8;color:#33414F;text-wrap:pretty;max-width:640px">{{ pd.desc }}</p>
             </div>
           </sc-for>
         </div>
@@ -755,7 +773,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
               <sc-if value="{{ fq.hasAnswer }}" hint-placeholder-val="{{ false }}">
                 <div style="display:flex;gap:16px;align-items:flex-start;margin-top:12px">
                   <span style="flex:none;width:28px;height:28px;border-radius:50%;background:#E6F6F3;color:#2FA490;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center">A</span>
-                  <div style="flex:1;min-width:0;font-size:15px;line-height:1.8;color:#33414F;white-space:pre-line;text-wrap:pretty">{{ fq.a }}</div>
+                  <div style="flex:1;min-width:0;font-size:15px;line-height:1.8;color:#33414F;white-space:pre-line;text-wrap:pretty;max-width:760px">{{ fq.a }}</div>
                 </div>
               </sc-if>
             </div>
@@ -797,8 +815,10 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 상담 신청 (구 '상담·문의 안내') -->
     <sc-if value="{{ showApply }}" hint-placeholder-val="{{ false }}">
       <div>
+    <div data-split style="--split-top:3px;margin-bottom:44px">
     <h2 style="margin:0 0 14px;font-size:26px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ applyTitle }}</h2>
-    <p style="margin:0 0 36px;font-size:16.5px;line-height:1.9;color:#33414F;text-wrap:pretty">{{ applyLead }}</p>
+    <p style="margin:0;font-size:16.5px;line-height:1.9;color:#33414F;text-wrap:pretty">{{ applyLead }}</p>
+    </div>
     <!-- 신청 방법 -->
     <h2 style="margin:0 0 16px;font-size:21px;font-weight:800;color:#17385E">신청 방법</h2>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
@@ -822,7 +842,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           <div style="width:40px;height:40px;border-radius:12px;background:#FBF1E1;display:flex;align-items:center;justify-content:center;flex:none"><img src="{{ icPin }}" width="20" height="20" alt="" style="display:block"></div>
           <div style="font-size:15px;font-weight:800;color:#17385E">오시는 길</div>
         </div>
-        <div style="font-size:15px;line-height:1.75;color:#33414F">서울특별시 서초구 서초중앙로33길 6-6 신청담빌딩 501호</div>
+        <div style="font-size:15px;line-height:1.75;color:#33414F">서울특별시 서초구 서초중앙로33길 6-6<br>신청담빌딩 501호</div>
         <div onClick="{{ goDirections }}" style="display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#2168B4;cursor:pointer" style-hover="color:#17385E">자세히 보기 →</div>
       </div>
     </div>
@@ -864,12 +884,16 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 02 심리평가 공통 템플릿 (원고: content-pages.js) -->
     <sc-if value="{{ showAssessment }}" hint-placeholder-val="{{ false }}">
       <div>
+        <div data-split style="--split-top:25px">
+        <div>
         <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:10px">ASSESSMENT</div>
         <h2 style="margin:0 0 20px;font-size:25px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ docLead }}</h2>
+        </div>
         <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:14px;text-wrap:pretty">
           <sc-for list="{{ docIntro }}" as="dp" hint-placeholder-count="2">
             <p style="margin:0">{{ dp }}</p>
           </sc-for>
+        </div>
         </div>
 
         <h3 style="margin:40px 0 16px;font-size:19px;font-weight:800;color:#17385E">{{ docTestsTitle }}</h3>
@@ -877,7 +901,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           <sc-for list="{{ docTests }}" as="dt" hint-placeholder-count="3">
             <div style="display:grid;grid-template-columns:250px 1fr;gap:0;background:#FFFFFF;border:1px solid #DCE6EF;border-radius:14px;padding:18px 22px">
               <div style="font-size:15.5px;font-weight:800;color:#2168B4">{{ dt.name }}</div>
-              <div style="font-size:15px;line-height:1.7;color:#33414F;text-wrap:pretty">{{ dt.desc }}</div>
+              <div data-read style="font-size:15px;line-height:1.7;color:#33414F;text-wrap:pretty">{{ dt.desc }}</div>
             </div>
           </sc-for>
         </div>
@@ -901,7 +925,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         </div>
         </sc-if>
 
-        <div style="margin-top:40px;background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:18px;padding:28px 32px;color:#FFFFFF;font-size:16px;font-weight:700;line-height:1.7;text-wrap:pretty">{{ docOutro }}</div>
+        <div style="margin-top:40px;background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:18px;padding:28px 32px;color:#FFFFFF;font-size:16px;font-weight:700;line-height:1.7;text-wrap:pretty"><div data-read>{{ docOutro }}</div></div>
 
         <div style="margin-top:22px;display:flex;justify-content:flex-end">
           <div onClick="{{ goApply }}" style="background:#2168B4;color:#FFFFFF;font-size:14px;font-weight:700;padding:12px 26px;border-radius:22px;cursor:pointer" style-hover="background:#17385E">평가 신청·문의</div>
@@ -912,12 +936,16 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 03 상담 및 프로그램 공통 템플릿 (원고: content-pages.js) -->
     <sc-if value="{{ showTherapy }}" hint-placeholder-val="{{ false }}">
       <div>
+        <div data-split style="--split-top:25px">
+        <div>
         <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:10px">THERAPY</div>
         <h2 style="margin:0 0 20px;font-size:25px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ docLead }}</h2>
+        </div>
         <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:14px;text-wrap:pretty">
           <sc-for list="{{ docIntro }}" as="tp" hint-placeholder-count="2">
             <p style="margin:0">{{ tp }}</p>
           </sc-for>
+        </div>
         </div>
 
         <h3 style="margin:40px 0 16px;font-size:19px;font-weight:800;color:#17385E">주요 상담 영역</h3>
@@ -933,14 +961,14 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         <sc-if value="{{ docHasPrograms }}" hint-placeholder-val="{{ true }}">
         <h3 style="margin:40px 0 16px;font-size:19px;font-weight:800;color:#17385E">세부 프로그램</h3>
         <div style="border:1px solid #DCE6EF;border-radius:16px;overflow:hidden">
-          <div data-thead style="display:grid;grid-template-columns:230px 1fr 1fr;background:#17385E;color:#FFFFFF;font-size:13.5px;font-weight:800">
+          <div data-thead style="display:grid;grid-template-columns:290px 1fr 1fr;background:#17385E;color:#FFFFFF;font-size:13.5px;font-weight:800">
             <div style="padding:14px 20px">프로그램</div>
             <div style="padding:14px 20px;border-left:1px solid rgba(255,255,255,0.18)">주요 대상 및 문제</div>
             <div style="padding:14px 20px;border-left:1px solid rgba(255,255,255,0.18)">주요 목표</div>
           </div>
           <sc-for list="{{ docPrograms }}" as="tg" hint-placeholder-count="5">
-            <div style="display:grid;grid-template-columns:230px 1fr 1fr;border-top:1px solid #EDF2F7;background:#FFFFFF" style-hover="background:#F8FBFD">
-              <div style="padding:16px 20px;font-size:15px;font-weight:700;color:#17385E">{{ tg.name }}</div>
+            <div style="display:grid;grid-template-columns:290px 1fr 1fr;border-top:1px solid #EDF2F7;background:#FFFFFF" style-hover="background:#F8FBFD">
+              <div style="padding:16px 20px;font-size:15px;line-height:1.7;font-weight:700;color:#17385E;text-wrap:balance">{{ tg.name }}</div>
               <div style="padding:16px 20px;font-size:15px;line-height:1.7;color:#33414F;border-left:1px solid #EDF2F7;white-space:pre-line;text-wrap:pretty">{{ tg.target }}</div>
               <div style="padding:16px 20px;font-size:15px;line-height:1.7;color:#33414F;border-left:1px solid #EDF2F7;white-space:pre-line;text-wrap:pretty">{{ tg.goal }}</div>
             </div>
@@ -951,7 +979,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 
         <div style="margin-top:40px;background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:18px;padding:30px 32px;color:#FFFFFF">
           <div style="font-size:18px;font-weight:800;margin-bottom:10px;text-wrap:pretty">{{ docHighlight }}</div>
-          <div style="font-size:15px;line-height:1.8;color:#C4D4E6;text-wrap:pretty">{{ docOutro }}</div>
+          <div data-read style="font-size:15px;line-height:1.8;color:#C4D4E6;text-wrap:pretty">{{ docOutro }}</div>
         </div>
 
         <div style="margin-top:22px;display:flex;justify-content:flex-end">
@@ -971,7 +999,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
               <div style="aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative;border:1px solid #DCE6EF;background:#F2F6FA">
                 <image-slot id="{{ bf.slot }}" shape="rect" placeholder="책 표지" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
               </div>
-              <div style="margin-top:12px;font-size:14.5px;font-weight:800;color:#17385E;line-height:1.45;text-wrap:pretty">{{ bf.title }}</div>
+              <div style="margin-top:12px;font-size:14.5px;font-weight:800;color:#17385E;line-height:1.45;text-wrap:balance">{{ bf.title }}</div>
               <div style="margin-top:4px;font-size:12.5px;color:#7A8CA0">{{ bf.by }} · {{ bf.meta }}</div>
               <div style="margin-top:4px;font-size:12.5px;font-weight:700;color:#2FA490;line-height:1.5">{{ bf.note }}</div>
             </div>
@@ -996,7 +1024,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 
     <!-- 게시글 상세 (공지사항 · 센터 소식) -->
     <sc-if value="{{ showPost }}" hint-placeholder-val="{{ false }}">
-      <div>
+      <div style="max-width:800px;margin:0 auto">
         <div style="border-bottom:2px solid #17385E;padding-bottom:20px;margin-bottom:24px">
           <span style="display:inline-block;font-size:12px;font-weight:700;color:{{ postFg }};background:{{ postBg }};padding:5px 13px;border-radius:12px;margin-bottom:12px">{{ postCat }}</span>
           <h2 style="margin:0 0 10px;font-size:24px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ postTitle }}</h2>
