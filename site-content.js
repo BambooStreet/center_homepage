@@ -174,13 +174,14 @@
   ];
 
   // ── 01-5 시설 안내 ──  수정본의 공간 6곳.  사진은 관리자 '이미지 관리'에서 올린다.
+  // src: 기본 사진. /admin > 이미지 관리에서 올린 사진이 있으면 그 사진이 먼저 보인다.
   const rooms = [
-    { imgId: 'room-0', name: '입출구', desc: '신청담빌딩 5층, 센터로 들어오시는 입구입니다.' },
-    { imgId: 'room-1', name: '대기실', desc: '상담 전후로 아이와 보호자가 편안하게 머무르는 공간입니다.' },
-    { imgId: 'room-2', name: '부모상담실', desc: '보호자가 편안하게 이야기를 나눌 수 있는 조용하고 아늑한 상담 공간입니다.' },
-    { imgId: 'room-3', name: '언어 및 학습 상담실', desc: '언어치료와 인지학습치료를 1:1로 진행하는 공간입니다.' },
-    { imgId: 'room-4', name: '놀이상담실', desc: '아이가 놀이를 통해 마음을 표현하고 회복하는 공간입니다.' },
-    { imgId: 'room-5', name: '사회성그룹실', desc: '또래와 함께하는 그룹 활동으로 대화와 협동, 감정 조절을 연습하는 공간입니다.' }
+    { imgId: 'room-0', src: '/assets/rooms/entrance.jpg', name: '입출구', desc: '신청담빌딩 5층, 센터로 들어오시는 입구입니다.' },
+    { imgId: 'room-1', src: '/assets/rooms/waiting.jpg', name: '대기실', desc: '상담 전후로 아이와 보호자가 편안하게 머무르는 공간입니다.' },
+    { imgId: 'room-2', src: '/assets/rooms/parent.jpg', name: '부모상담실', desc: '보호자가 편안하게 이야기를 나눌 수 있는 조용하고 아늑한 상담 공간입니다.' },
+    { imgId: 'room-3', src: '/assets/rooms/language.jpg', name: '언어 및 학습 상담실', desc: '언어치료와 인지학습치료를 1:1로 진행하는 공간입니다.' },
+    { imgId: 'room-4', src: '/assets/rooms/play.jpg', name: '놀이상담실', desc: '아이가 놀이를 통해 마음을 표현하고 회복하는 공간입니다.' },
+    { imgId: 'room-5', src: '/assets/rooms/group.jpg', name: '사회성그룹실', desc: '또래와 함께하는 그룹 활동으로 대화와 협동, 감정 조절을 연습하는 공간입니다.' }
   ];
 
   const videos = [

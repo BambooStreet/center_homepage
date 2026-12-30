@@ -10,6 +10,9 @@ node_modules
 # Design Canvas 편집기 썸네일 아티팩트 (배포 불필요)
 .thumbnail
 
+# 센터에서 받은 원본 사진·로고 (사이트에는 줄인 사본 assets/ 만 올린다)
+/img/
+
 # OS / 에디터
 .DS_Store
 *.swp

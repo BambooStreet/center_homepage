@@ -1072,7 +1072,10 @@
       const TRUSTED_BLOB = /^https:\/\/[a-z0-9-]+\.(public|private)\.blob\.vercel-storage\.com\//i;
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u) && !TRUSTED_BLOB.test(stored.u)) stored = null;
-      const srcAttr = this.getAttribute('src') || '';
+      // [로컬 수정] 템플릿이 채워지기 전의 '{{ rm.src }}' 는 주소가 아니다. 주소로 읽으면 없는 파일을
+      // 요청하고, 이때 붙은 data-filled 가 템플릿에 섞여 나중에 지워진다 (사진 위에 점선이 남음).
+      const rawSrc = this.getAttribute('src') || '';
+      const srcAttr = rawSrc.includes('{{') ? '' : rawSrc;
       this._userUrl = (stored && stored.u) || null;
       const url = this._userUrl || srcAttr;
       // Don't clobber an in-flight reframe with a store-triggered re-render.

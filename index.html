@@ -115,7 +115,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [style*="justify-content: space-between; gap: 32px"]{flex-wrap:wrap !important}
   [style*="justify-content: space-between; gap: 40px"]{flex-wrap:wrap !important}
   [style*="gap: 56px"]{gap:28px !important}
-  [data-eng]{display:none !important}
+  [data-logo]{width:min(200px,52vw) !important;height:auto !important}
   /* 헤더: 로고 좌 / 아이콘 우, 햄버거 노출 */
   [style*="height: 76px"]{justify-content:space-between !important;gap:12px !important}
   [data-burger]{display:flex !important}
@@ -158,11 +158,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 <header style="background:#FFFFFF;border-bottom:1px solid #DCE6EF;position:sticky;top:0;z-index:50">
   <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:36px;padding:0 24px;height:76px">
     <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:none">
-      <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#2168B4,#3FB9A5);display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:800;font-size:15px">서</div>
-      <div>
-        <div style="font-size:17px;font-weight:800;color:#17385E;letter-spacing:-0.3px">서울아동청소년상담센터</div>
-        <div data-eng style="font-size:8.5px;color:#7A8CA0;letter-spacing:0;white-space:nowrap">SEOUL CHILD &amp; ADOLESCENT COUNSELING CENTER</div>
-      </div>
+      <img data-logo src="/assets/logo.png" width="218" height="40" alt="서울아동청소년상담센터" style="display:block;width:218px;height:40px">
     </div>
     <nav data-nav data-open="{{ navOpen }}" style="display:flex;gap:4px;flex:1;justify-content:center">
       <sc-for list="{{ navItems }}" as="nv" hint-placeholder-count="6">
@@ -568,8 +564,8 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
       <sc-for list="{{ rooms }}" as="rm" hint-placeholder-count="6">
         <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:18px;overflow:hidden" style-hover="box-shadow:0 12px 28px rgba(23,56,94,0.1)">
-          <div style="height:190px;position:relative">
-            <image-slot id="{{ rm.imgId }}" shape="rect" placeholder="{{ rm.name }} 사진" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+          <div style="aspect-ratio:3/2;position:relative">
+            <image-slot id="{{ rm.imgId }}" src="{{ rm.src }}" shape="rect" placeholder="{{ rm.name }} 사진" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
           </div>
           <div style="padding:24px 26px 26px">
             <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#17385E">{{ rm.name }}</h3>
