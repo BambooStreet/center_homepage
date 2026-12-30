@@ -101,6 +101,8 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [data-sechead] h2{font-size:23px}
   [data-secmore]{position:static;justify-content:center;margin-top:10px;font-size:13.5px}
   [data-programs]{grid-template-columns:1fr !important}
+  [data-asbox]{padding:26px 22px !important}
+  [data-ascta]{flex-direction:column !important;align-items:flex-start !important;gap:20px !important;padding:26px 24px !important}
   /* 메인 퀵링크 */
   [style*="padding: 24px 26px; border-right"]{padding:18px 14px !important;gap:12px !important}
   /* 히어로 높이 */
@@ -389,7 +391,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.22);font-size:14px;color:#C4D4E6">서울아동청소년상담센터</div>
         </div>
         <div>
-          <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:12px">{{ greetingEyebrow }}</div>
           <h2 style="margin:0 0 24px;font-size:28px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ greetingTitle }}</h2>
           <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:16px;text-wrap:pretty">
             <sc-for list="{{ greetingParas }}" as="gp" hint-placeholder-count="8">
@@ -403,7 +404,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 
     <sc-if value="{{ showValues }}" hint-placeholder-val="{{ false }}">
       <div style="text-align:center;margin-bottom:48px">
-        <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:12px">CORE VALUES</div>
         <h2 style="margin:0 0 16px;font-size:32px;font-weight:800;color:#17385E;letter-spacing:-0.4px;line-height:1.4">마음의 이해에서 치유와 회복으로,<br>그리고 건강한 성장으로</h2>
         <p style="margin:0;font-size:16.5px;color:#33414F">아이와 청소년, 부모와 가족이 함께 성장하도록 세 가지 가치를 중심에 둡니다.</p>
       </div>
@@ -864,7 +864,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 02 심리평가 공통 템플릿 (원고: content-pages.js) -->
     <sc-if value="{{ showAssessment }}" hint-placeholder-val="{{ false }}">
       <div>
-        <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:10px">ASSESSMENT</div>
         <h2 style="margin:0 0 20px;font-size:25px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ docLead }}</h2>
         <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:14px;text-wrap:pretty">
           <sc-for list="{{ docIntro }}" as="dp" hint-placeholder-count="2">
@@ -872,28 +871,32 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           </sc-for>
         </div>
 
-        <h3 style="margin:40px 0 16px;font-size:19px;font-weight:800;color:#17385E">{{ docTestsTitle }}</h3>
-        <div style="display:flex;flex-direction:column;gap:10px">
+        <!-- ① 우리 아이도 해당될까? -->
+        <div data-asbox style="margin-top:36px;background:#EFF8F6;border-radius:20px;padding:32px 36px">
+          <h3 style="margin:0 0 20px;font-size:20px;font-weight:800;color:#17385E">이런 경우에 도움이 됩니다</h3>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 40px">
+            <sc-for list="{{ docCases }}" as="dc" hint-placeholder-count="4">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="flex:none;width:22px;height:22px;border-radius:50%;background:#2FA490;display:flex;align-items:center;justify-content:center;margin-top:2px"><img src="{{ icCheck }}" width="14" height="14" alt="" style="display:block"></span>
+                <span style="min-width:0;font-size:16px;line-height:1.65;color:#22303E;text-wrap:pretty">{{ dc }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <!-- ② 어떤 검사를 하나 -->
+        <h3 style="margin:44px 0 16px;font-size:20px;font-weight:800;color:#17385E">{{ docTestsTitle }}</h3>
+        <div style="display:grid;grid-template-columns:{{ docTestCols }};gap:16px">
           <sc-for list="{{ docTests }}" as="dt" hint-placeholder-count="3">
-            <div style="display:grid;grid-template-columns:250px 1fr;gap:0;background:#FFFFFF;border:1px solid #DCE6EF;border-radius:14px;padding:18px 22px">
-              <div style="font-size:15.5px;font-weight:800;color:#2168B4">{{ dt.name }}</div>
+            <div style="grid-column:{{ dt.span }};background:#FFFFFF;border:1px solid #DCE6EF;border-radius:16px;padding:24px 26px">
+              <div style="font-size:16.5px;font-weight:800;color:#2168B4;line-height:1.5;margin-bottom:8px;text-wrap:balance">{{ dt.name }}</div>
               <div style="font-size:15px;line-height:1.7;color:#33414F;text-wrap:pretty">{{ dt.desc }}</div>
             </div>
           </sc-for>
         </div>
 
-        <h3 style="margin:40px 0 16px;font-size:19px;font-weight:800;color:#17385E">이런 경우에 도움이 됩니다</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <sc-for list="{{ docCases }}" as="dc" hint-placeholder-count="4">
-            <div style="display:flex;gap:11px;align-items:flex-start;background:#F8FBFD;border-radius:12px;padding:15px 18px">
-              <span style="flex:none;width:7px;height:7px;border-radius:50%;background:#3FB9A5;margin-top:7px"></span>
-              <span style="font-size:15px;line-height:1.7;color:#33414F;text-wrap:pretty">{{ dc }}</span>
-            </div>
-          </sc-for>
-        </div>
-
         <sc-if value="{{ docHasExtra }}" hint-placeholder-val="{{ false }}">
-        <h3 style="margin:40px 0 16px;font-size:19px;font-weight:800;color:#17385E">{{ docExtraTitle }}</h3>
+        <h3 style="margin:44px 0 16px;font-size:20px;font-weight:800;color:#17385E">{{ docExtraTitle }}</h3>
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
           <sc-for list="{{ docExtra }}" as="de" hint-placeholder-count="3">
             <div style="background:#E6F6F3;border-radius:14px;padding:18px 20px;font-size:14px;font-weight:600;line-height:1.7;color:#17385E;text-wrap:pretty">{{ de }}</div>
@@ -901,10 +904,10 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         </div>
         </sc-if>
 
-        <div style="margin-top:40px;background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:18px;padding:28px 32px;color:#FFFFFF;font-size:16px;font-weight:700;line-height:1.7;text-wrap:pretty">{{ docOutro }}</div>
-
-        <div style="margin-top:22px;display:flex;justify-content:flex-end">
-          <div onClick="{{ goApply }}" style="background:#2168B4;color:#FFFFFF;font-size:14px;font-weight:700;padding:12px 26px;border-radius:22px;cursor:pointer" style-hover="background:#17385E">평가 신청·문의</div>
+        <!-- ③ 마무리 문구 + 신청 버튼 -->
+        <div data-ascta style="margin-top:44px;background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:20px;padding:30px 36px;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;gap:36px">
+          <div style="font-size:16.5px;font-weight:700;line-height:1.7;text-wrap:pretty">{{ docOutro }}</div>
+          <div onClick="{{ goApply }}" style="flex:none;background:#FFFFFF;color:#17385E;font-size:15px;font-weight:800;padding:13px 28px;border-radius:26px;cursor:pointer" style-hover="background:#E6F6F3">평가 신청·문의 →</div>
         </div>
       </div>
     </sc-if>
@@ -912,7 +915,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 03 상담 및 프로그램 공통 템플릿 (원고: content-pages.js) -->
     <sc-if value="{{ showTherapy }}" hint-placeholder-val="{{ false }}">
       <div>
-        <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:10px">THERAPY</div>
         <h2 style="margin:0 0 20px;font-size:25px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ docLead }}</h2>
         <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:14px;text-wrap:pretty">
           <sc-for list="{{ docIntro }}" as="tp" hint-placeholder-count="2">
@@ -1218,7 +1220,7 @@ class Component extends DCLogic {
     const C = window.SCYC_CONTENT || {};
     // 방어: 캐시된 옛 site-content.js(svgIcon/iconPaths 없음)라도 크래시 대신 빈 아이콘.
     const EMPTY_ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg"/>');
-    const ic = (k, col) => (C.svgIcon && C.iconPaths && C.iconPaths[k]) ? C.svgIcon(C.iconPaths[k], col) : EMPTY_ICON;
+    const ic = (k, col, w) => (C.svgIcon && C.iconPaths && C.iconPaths[k]) ? C.svgIcon(C.iconPaths[k], col, w) : EMPTY_ICON;
     const arTab = this.state.archiveTab, nTab = this.state.newsTab;
     // ── API 데이터 → 렌더 shape 변환 헬퍼 ──
     const fmtDate = (iso) => { const d = new Date(iso); if (isNaN(d.getTime())) return ''; const p = (n) => String(n).padStart(2, '0'); return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()); };
@@ -1298,6 +1300,7 @@ class Component extends DCLogic {
     const doc = r.sec === 'assessment' ? (PG.assessments || {})[r.sub]
               : r.sec === 'therapy' ? (PG.therapies || {})[r.sub]
               : null;
+    const docTestN = ((doc && doc.tests) || []).length;
 
     // ── 히어로 배경 사진 (관리자 슬롯 'hero-space') ──
     const heroSlot = this.state.slots['hero-space'];
@@ -1379,7 +1382,6 @@ class Component extends DCLogic {
       hasSnsAccounts: snsAccounts.length > 0, hasSnsPosts: snsPosts.length > 0,
       archiveTabs: pill(['센터 자료', '부모교육 자료', '영상자료'], arTab, (i) => ({ archiveTab: i })),
       // 06-1~06-6 콘텐츠 바인딩
-      greetingEyebrow: (C.greeting || {}).eyebrow || 'GREETING',
       greetingTitle: (C.greeting || {}).title || '',
       greetingParas: (C.greeting || {}).paras || [],
       introParas: (C.intro || {}).paras || [],
@@ -1387,6 +1389,7 @@ class Component extends DCLogic {
       applyTitle: apply.title || '', applyLead: apply.lead || '', applyNotes: apply.notes || [], applyCrisis: apply.crisis || [],
       booksFeaturedTitle: books.featuredTitle || '', booksFeatured: books.featured || [], booksGroups: books.groups || [],
       icPhone: ic('phone', '#2FA490'), icChat: ic('chat', '#2168B4'), icPin: ic('pin', '#B07A2A'),
+      icCheck: ic('check', '#FFFFFF', 3),
       goBooks: go('guide', 'books'), goProcess: go('guide', 'process'),
       // 같은 구분(cat)이 이어지는 프로그램을 한 묶음으로 → 왼쪽 구분 칸에 한 번만 표시
       intensiveGroups: (C.intensivePrograms || []).reduce((gs, p) => {
@@ -1414,7 +1417,9 @@ class Component extends DCLogic {
       docLead: doc ? doc.lead : '',
       docIntro: doc ? doc.intro : [],
       docTestsTitle: doc ? (doc.testsTitle || '주요 평가 및 검사') : '',
-      docTests: doc ? (doc.tests || []) : [],
+      // 검사 카드: 3의 배수면 3열, 아니면 2열(홀수면 마지막 카드를 한 줄로)
+      docTestCols: docTestN % 3 === 0 ? 'repeat(3, 1fr)' : '1fr 1fr',
+      docTests: (doc ? (doc.tests || []) : []).map((t, i) => ({ ...t, span: docTestN % 3 && docTestN % 2 && i === docTestN - 1 ? '1 / -1' : 'auto' })),
       docCases: doc ? (doc.cases || []) : [],
       docAreas: doc ? (doc.areas || []) : [],
       docPrograms: doc ? (doc.programs || []) : [],

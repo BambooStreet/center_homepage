@@ -14,13 +14,14 @@
     cap: 'M22 10 12 5 2 10l10 5 10-5z M6 12v5c3 3 9 3 12 0v-5',
     link: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
     heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z',
-    shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 11.5l2 2 4-4'
+    shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 11.5l2 2 4-4',
+    check: 'M5 12.5l4.5 4.5L19 7.5'
   };
   // DC 런타임은 <svg> 내부 {{ }} 바인딩을 처리하지 않으므로, 아이콘을 색을 구워넣은
   // data:image/svg+xml URI 로 만들어 <img src="{{ icon }}"> 로 렌더한다 (src 바인딩은 동작).
-  const svgIcon = (path, color) => 'data:image/svg+xml,' + encodeURIComponent(
+  const svgIcon = (path, color, width = 1.8) => 'data:image/svg+xml,' + encodeURIComponent(
     '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="' +
-    color + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>'
+    color + '" stroke-width="' + width + '" stroke-linecap="round" stroke-linejoin="round"><path d="' + path + '"/></svg>'
   );
 
   const archiveDefault = [
@@ -72,7 +73,6 @@
 
   // ── 01-1 인사말 ──  원고 출처: docs/홈페이지 내용_수정2.pdf (01-1)
   const greeting = {
-    eyebrow: 'GREETING',
     title: '마음을 이해하는 따뜻한 동행, 성장을 향한 새로운 시작',
     paras: [
       '서울아동청소년상담센터에 오신 것을 환영합니다.',
