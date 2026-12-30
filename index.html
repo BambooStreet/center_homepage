@@ -786,40 +786,38 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       <div>
     <h2 style="margin:0 0 14px;font-size:26px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ applyTitle }}</h2>
     <p style="margin:0 0 36px;font-size:16.5px;line-height:1.9;color:#33414F;text-wrap:pretty">{{ applyLead }}</p>
-    <div>
-      <!-- 연락처 안내 -->
-      <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:20px;padding:38px 40px">
-        <h2 style="margin:0 0 22px;font-size:21px;font-weight:800;color:#17385E">신청 방법</h2>
-        <div style="display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #EDF2F7">
-          <div style="width:44px;height:44px;border-radius:12px;background:#E6F6F3;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#2FA490;flex:none"><img src="{{ icPhone }}" width="22" height="22" alt="" style="display:block"></div>
-          <div>
-            <div style="font-size:13px;color:#7A8CA0;margin-bottom:3px">전화 문의</div>
-            <a href="tel:0234777942" style="font-size:20px;font-weight:800;color:#17385E;letter-spacing:-0.3px;text-decoration:none">02-3477-7942</a>
-            <div style="font-size:14px;color:#33414F;margin-top:3px">월~금(평일) 10:00 – 18:00 · 토요일 10:00 – 15:00 · 일요일·공휴일 휴무</div>
-          </div>
+    <!-- 신청 방법 -->
+    <h2 style="margin:0 0 16px;font-size:21px;font-weight:800;color:#17385E">신청 방법</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+      <div style="background:#F8FBFD;border:1px solid #E3EAF1;border-radius:16px;padding:22px 24px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:12px;background:#E6F6F3;display:flex;align-items:center;justify-content:center;flex:none"><img src="{{ icPhone }}" width="20" height="20" alt="" style="display:block"></div>
+          <div style="font-size:15px;font-weight:800;color:#17385E">전화 문의</div>
         </div>
-        <div style="display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #EDF2F7">
-          <div style="width:44px;height:44px;border-radius:12px;background:#EAF3FB;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#2168B4;flex:none"><img src="{{ icChat }}" width="22" height="22" alt="" style="display:block"></div>
-          <div>
-            <div style="font-size:13px;color:#7A8CA0;margin-bottom:3px">카카오톡 채널 문의</div>
-            <div style="font-size:16px;font-weight:700;color:#17385E">[서울아동청소년상담센터] 검색 후 1:1 채팅 남기기</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:16px;padding:18px 0">
-          <div style="width:44px;height:44px;border-radius:12px;background:#FBF1E1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#B07A2A;flex:none"><img src="{{ icPin }}" width="22" height="22" alt="" style="display:block"></div>
-          <div>
-            <div style="font-size:13px;color:#7A8CA0;margin-bottom:3px">오시는 길</div>
-            <div style="font-size:16px;font-weight:700;color:#17385E">서울특별시 서초구 서초중앙로33길 6-6 신청담빌딩 501호</div>
-            <div onClick="{{ goDirections }}" style="display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:#2168B4;border:1.5px solid #BFD6EC;padding:8px 16px;border-radius:20px;cursor:pointer" style-hover="background:#2168B4;color:#FFFFFF;border-color:#2168B4">오시는 길 자세히 보기</div>
-          </div>
-        </div>
+        <a href="tel:0234777942" style="display:block;font-size:21px;font-weight:800;color:#17385E;letter-spacing:-0.3px;text-decoration:none;margin-bottom:6px">02-3477-7942</a>
+        <div style="font-size:15px;line-height:1.75;color:#33414F">월~금(평일) 10:00 – 18:00<br>토요일 10:00 – 15:00<br>일요일·공휴일 휴무</div>
       </div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
-        <div onClick="{{ goProcess }}" style="border:1.5px solid #BFD6EC;color:#2168B4;text-align:center;font-size:14px;font-weight:700;padding:13px 24px;border-radius:24px;cursor:pointer" style-hover="background:#2168B4;color:#FFFFFF">상담 절차 보기</div>
-        <div onClick="{{ goPrograms }}" style="border:1.5px solid #BFD6EC;color:#2168B4;text-align:center;font-size:14px;font-weight:700;padding:13px 24px;border-radius:24px;cursor:pointer" style-hover="background:#2168B4;color:#FFFFFF">나에게 맞는 프로그램 알아보기</div>
+      <div style="background:#F8FBFD;border:1px solid #E3EAF1;border-radius:16px;padding:22px 24px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:12px;background:#EAF3FB;display:flex;align-items:center;justify-content:center;flex:none"><img src="{{ icChat }}" width="20" height="20" alt="" style="display:block"></div>
+          <div style="font-size:15px;font-weight:800;color:#17385E">카카오톡 채널 문의</div>
+        </div>
+        <div style="font-size:15px;line-height:1.75;color:#33414F"><b style="color:#17385E">[서울아동청소년상담센터]</b><br>검색 후 1:1 채팅 남기기</div>
+      </div>
+      <div style="background:#F8FBFD;border:1px solid #E3EAF1;border-radius:16px;padding:22px 24px">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <div style="width:40px;height:40px;border-radius:12px;background:#FBF1E1;display:flex;align-items:center;justify-content:center;flex:none"><img src="{{ icPin }}" width="20" height="20" alt="" style="display:block"></div>
+          <div style="font-size:15px;font-weight:800;color:#17385E">오시는 길</div>
+        </div>
+        <div style="font-size:15px;line-height:1.75;color:#33414F">서울특별시 서초구 서초중앙로33길 6-6 신청담빌딩 501호</div>
+        <div onClick="{{ goDirections }}" style="display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#2168B4;cursor:pointer" style-hover="color:#17385E">자세히 보기 →</div>
       </div>
     </div>
-    <!-- 신청 전 참고 · 긴급 위기 안내 -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+      <div onClick="{{ goProcess }}" style="border:1.5px solid #BFD6EC;color:#2168B4;text-align:center;font-size:14px;font-weight:700;padding:13px 24px;border-radius:24px;cursor:pointer" style-hover="background:#2168B4;color:#FFFFFF">상담 절차 보기</div>
+      <div onClick="{{ goPrograms }}" style="border:1.5px solid #BFD6EC;color:#2168B4;text-align:center;font-size:14px;font-weight:700;padding:13px 24px;border-radius:24px;cursor:pointer" style-hover="background:#2168B4;color:#FFFFFF">나에게 맞는 프로그램 알아보기</div>
+    </div>
+    <!-- 신청 전 참고 -->
     <h2 style="margin:44px 0 16px;font-size:21px;font-weight:800;color:#17385E">신청 전 참고해 주세요</h2>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
       <sc-for list="{{ applyNotes }}" as="an" hint-placeholder-count="2">
@@ -829,21 +827,22 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         </div>
       </sc-for>
     </div>
-    <div style="margin-top:16px;background:#FCEDEB;border:1px solid #F3C9C4;border-radius:16px;padding:24px 26px">
-      <div style="font-size:15px;font-weight:800;color:#C94F44;margin-bottom:6px">긴급 위기 안내</div>
-      <div style="font-size:15px;line-height:1.75;color:#8A3C34;text-wrap:pretty">자해·자살 등 즉각적인 안전 확보가 필요한 위기 상황일 경우, 아래 번호로 먼저 연락해 주세요.</div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
-        <sc-for list="{{ applyCrisis }}" as="cr" hint-placeholder-count="4">
-          <a href="{{ cr.href }}" style="background:#FFFFFF;border:1px solid #F3C9C4;border-radius:12px;padding:10px 16px;font-size:13.5px;color:#8A3C34;text-decoration:none">{{ cr.label }} <b style="font-size:15.5px;color:#C94F44">{{ cr.tel }}</b></a>
-        </sc-for>
-      </div>
-    </div>
     <!-- 오시는 길 지도 -->
     <div style="margin-top:44px">
       <h2 style="margin:0 0 6px;font-size:21px;font-weight:800;color:#17385E">오시는 길</h2>
       <p style="margin:0 0 20px;font-size:15px;color:#33414F">서울특별시 서초구 서초중앙로33길 6-6 신청담빌딩 501호</p>
       <div style="border-radius:20px;overflow:hidden;border:1px solid #DCE6EF;box-shadow:0 8px 24px rgba(23,56,94,0.08)">
         <iframe title="센터 위치 지도" src="https://www.google.com/maps?q=37.5017830,127.0111450(%EC%84%9C%EC%9A%B8%EC%95%84%EB%8F%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%83%81%EB%8B%B4%EC%84%BC%ED%84%B0)&z=17&output=embed" width="100%" height="420" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+    </div>
+    <!-- 긴급 위기 안내 -->
+    <h2 style="margin:44px 0 16px;font-size:21px;font-weight:800;color:#17385E">긴급 위기 안내</h2>
+    <div style="background:#F8FBFD;border:1px solid #E3EAF1;border-radius:16px;padding:22px 24px">
+      <div style="font-size:15px;line-height:1.75;color:#33414F;text-wrap:pretty">자해·자살 등 즉각적인 안전 확보가 필요한 위기 상황일 경우, 아래 번호로 먼저 연락해 주세요.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+        <sc-for list="{{ applyCrisis }}" as="cr" hint-placeholder-count="4">
+          <a href="{{ cr.href }}" style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:12px;padding:10px 16px;font-size:14px;color:#33414F;text-decoration:none">{{ cr.label }} <b style="font-size:15.5px;color:#C94F44">{{ cr.tel }}</b></a>
+        </sc-for>
       </div>
     </div>
       </div>
