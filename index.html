@@ -83,6 +83,9 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [style*="padding: 56px 24px 104px"]{padding-top:32px !important;padding-bottom:56px !important}
   [style*="padding: 38px 40px"]{padding:26px 22px !important}
   [style*="padding: 40px 44px"]{padding:28px 24px !important}
+  [data-programs]{grid-template-columns:1fr !important}
+  /* 메인 퀵링크 */
+  [style*="padding: 24px 26px; border-right"]{padding:18px 14px !important;gap:12px !important}
   /* 히어로 높이 */
   [style*="height: 520px"]{height:420px !important}
   /* 말줄임(ellipsis) flex 자식이 좁은 화면에서 줄어들 수 있게 → 가로 넘침 방지 */
@@ -178,7 +181,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <div style="position:absolute;inset:0;display:flex;align-items:center">
       <div style="max-width:1200px;margin:0 auto;width:100%;padding:0 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center">
         <div>
-          <div style="display:inline-block;background:rgba(63,185,165,0.18);border:1px solid rgba(63,185,165,0.5);color:#8FE3D5;font-size:13px;font-weight:600;padding:6px 14px;border-radius:16px;margin-bottom:18px">아동·청소년 심리상담 전문기관</div>
           <h1 style="margin:0 0 14px;font-size:42px;line-height:1.3;font-weight:800;color:#FFFFFF;letter-spacing:-0.5px;text-wrap:pretty">마음이 자라고,<br>삶이 피어나는 곳</h1>
           <p style="margin:0 0 28px;font-size:17px;line-height:1.7;color:#D4E2F0;text-wrap:pretty">마음의 이해에서 치유와 회복으로, 그리고 건강한 성장으로.<br>아이와 청소년, 부모와 가족이 함께 성장하는 전문 심리상담센터입니다.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
@@ -199,10 +201,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       <sc-for list="{{ quickLinks }}" as="q" hint-placeholder-count="4">
         <div onClick="{{ q.onClick }}" style="display:flex;align-items:center;gap:14px;padding:24px 26px;border-right:1px solid #EDF2F7;cursor:pointer" style-hover="background:#F4FAF9">
           <div style="width:46px;height:46px;border-radius:14px;background:{{ q.bg }};display:flex;align-items:center;justify-content:center;font-size:20px;color:{{ q.fg }};flex:none"><img src="{{ q.icon }}" width="24" height="24" alt="" style="display:block"></div>
-          <div>
-            <div style="font-size:15.5px;font-weight:700;color:#17385E">{{ q.title }}</div>
-            <div style="font-size:12.5px;color:#7A8CA0;margin-top:2px">{{ q.desc }}</div>
-          </div>
+          <div style="font-size:16px;font-weight:700;color:#17385E;word-break:keep-all">{{ q.title }}</div>
         </div>
       </sc-for>
     </div>
@@ -242,9 +241,9 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         </div>
         <div onClick="{{ goTherapy }}" style="font-size:14.5px;font-weight:700;color:#2168B4;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap" style-hover="color:#17385E">전체 보기 <span style="font-size:17px">→</span></div>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
-        <sc-for list="{{ therapyCards }}" as="tc" hint-placeholder-count="7">
-          <div onClick="{{ tc.onClick }}" style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:18px;padding:26px 28px;cursor:pointer;display:flex;flex-direction:column" style-hover="border-color:#3FB9A5;box-shadow:0 10px 24px rgba(23,56,94,0.1)">
+      <div data-programs style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
+        <sc-for list="{{ therapyCards }}" as="tc" hint-placeholder-count="8">
+          <div onClick="{{ tc.onClick }}" style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:18px;padding:26px 24px;word-break:keep-all;cursor:pointer;display:flex;flex-direction:column" style-hover="border-color:#3FB9A5;box-shadow:0 10px 24px rgba(23,56,94,0.1)">
             <div style="display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:11px;background:{{ tc.bg }};color:{{ tc.fg }};font-size:13px;font-weight:800;margin-bottom:14px">{{ tc.no }}</div>
             <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#17385E;letter-spacing:-0.3px">{{ tc.title }}</h3>
             <p style="margin:0 0 16px;font-size:13.5px;line-height:1.7;color:#5A6B7C;flex:1;text-wrap:pretty">{{ tc.lead }}</p>
@@ -1425,10 +1424,10 @@ class Component extends DCLogic {
       navOpen: this.state.navOpen ? 'true' : 'false',
       toggleNav: () => this.setState({ navOpen: !this.state.navOpen }),
       quickLinks: [
-        { icon: ic('chat', '#2168B4'), bg: '#EAF3FB', fg: '#2168B4', title: '상담 신청', desc: '전화·방문 문의 안내', onClick: go('guide', 'apply') },
-        { icon: ic('list', '#2FA490'), bg: '#E6F6F3', fg: '#2FA490', title: '집중 프로그램', desc: '특화 영역별 프로그램', onClick: go('intensive') },
-        { icon: ic('book', '#B07A2A'), bg: '#FBF1E1', fg: '#B07A2A', title: '부모교육 자료', desc: '교육자료 다운로드', onClick: go('guide', 'archive') },
-        { icon: ic('pin', '#7A5FB8'), bg: '#F0EBFA', fg: '#7A5FB8', title: '오시는 길', desc: '위치 및 교통 안내', onClick: go('about', 'directions') }
+        { icon: ic('chat', '#2168B4'), bg: '#EAF3FB', fg: '#2168B4', title: '상담 신청', onClick: go('guide', 'apply') },
+        { icon: ic('list', '#2FA490'), bg: '#E6F6F3', fg: '#2FA490', title: '집중 프로그램', onClick: go('intensive') },
+        { icon: ic('book', '#B07A2A'), bg: '#FBF1E1', fg: '#B07A2A', title: '부모교육 자료', onClick: go('guide', 'archive') },
+        { icon: ic('pin', '#7A5FB8'), bg: '#F0EBFA', fg: '#7A5FB8', title: '오시는 길', onClick: go('about', 'directions') }
       ],
       services: C.services,
       notices,
