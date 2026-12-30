@@ -391,7 +391,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         </div>
         <div>
           <h2 style="margin:0 0 24px;font-size:28px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ greetingTitle }}</h2>
-          <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:16px;text-wrap:pretty">
+          <div style="font-size:16.5px;font-weight:500;line-height:1.9;color:#22303E;display:flex;flex-direction:column;gap:16px;text-wrap:pretty">
             <sc-for list="{{ greetingParas }}" as="gp" hint-placeholder-count="8">
               <p style="margin:0">{{ gp }}</p>
             </sc-for>
@@ -404,7 +404,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <sc-if value="{{ showValues }}" hint-placeholder-val="{{ false }}">
       <div style="text-align:center;margin-bottom:48px">
         <h2 style="margin:0 0 16px;font-size:32px;font-weight:800;color:#17385E;letter-spacing:-0.4px;line-height:1.4">마음의 이해에서 치유와 회복으로,<br>그리고 건강한 성장으로</h2>
-        <p style="margin:0;font-size:16.5px;color:#33414F">아이와 청소년, 부모와 가족이 함께 성장하도록 세 가지 가치를 중심에 둡니다.</p>
+        <p style="margin:0;font-size:16.5px;font-weight:500;color:#22303E">아이와 청소년, 부모와 가족이 함께 성장하도록 세 가지 가치를 중심에 둡니다.</p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
         <sc-for list="{{ values }}" as="vl" hint-placeholder-count="3">
@@ -519,7 +519,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       <div style="background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:22px;padding:46px 44px;color:#FFFFFF;margin-bottom:38px">
         <h2 style="margin:0;font-size:30px;font-weight:800;line-height:1.45;letter-spacing:-0.5px;text-wrap:pretty">마음을 이해하고, 가능성을 발견하며,<br>함께 성장합니다.</h2>
       </div>
-      <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:18px;text-wrap:pretty">
+      <div style="font-size:16.5px;font-weight:500;line-height:1.9;color:#22303E;display:flex;flex-direction:column;gap:18px;text-wrap:pretty">
         <sc-for list="{{ introParas }}" as="ip" hint-placeholder-count="4">
           <p style="margin:0">{{ ip }}</p>
         </sc-for>
@@ -668,7 +668,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 04 집중 프로그램 : 수정본 표(구분 / 프로그램 / 핵심 초점 / 주요 구성 요소) -->
     <sc-if value="{{ showIntensive }}" hint-placeholder-val="{{ false }}">
       <div>
-        <p style="margin:0 0 26px;font-size:16.5px;line-height:1.85;color:#33414F;text-wrap:pretty">아이가 겪는 어려움은 한 가지 방법만으로 풀리지 않습니다. 집중 프로그램은 평가와 상담·치료, 부모 지원을 특화 영역별로 묶어 제공합니다.</p>
+        <p style="margin:0 0 26px;font-size:16.5px;font-weight:500;line-height:1.85;color:#22303E;text-wrap:pretty">아이가 겪는 어려움은 한 가지 방법만으로 풀리지 않습니다. 집중 프로그램은 평가와 상담·치료, 부모 지원을 특화 영역별로 묶어 제공합니다.</p>
         <div style="border:1px solid #DCE6EF;border-radius:16px;overflow:hidden">
           <div data-thead style="display:grid;grid-template-columns:130px 205px 245px 1fr;background:#17385E;color:#FFFFFF;font-size:14px;font-weight:800">
             <div style="padding:15px 12px;text-align:center">구분</div>
@@ -698,7 +698,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 05 외부기관의 집단 교육 및 집단 상담 : 구성안 표 그대로 -->
     <sc-if value="{{ showOutreach }}" hint-placeholder-val="{{ false }}">
       <div>
-        <p style="margin:0 0 26px;font-size:16.5px;line-height:1.85;color:#33414F;text-wrap:pretty">학교, 아동복지기관, 교육청, 육아지원센터 등 외부기관과 연계해 부모·아동·청년을 대상으로 집단 교육과 집단 상담을 운영합니다.</p>
+        <p style="margin:0 0 26px;font-size:16.5px;font-weight:500;line-height:1.85;color:#22303E;text-wrap:pretty">학교, 아동복지기관, 교육청, 육아지원센터 등 외부기관과 연계해 부모·아동·청년을 대상으로 집단 교육과 집단 상담을 운영합니다.</p>
         <div style="border:1px solid #DCE6EF;border-radius:16px;overflow:hidden">
           <div data-thead style="display:grid;grid-template-columns:250px 1fr;background:#17385E;color:#FFFFFF;font-size:14px;font-weight:800">
             <div style="padding:15px 22px">구분</div>
@@ -864,7 +864,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <sc-if value="{{ showAssessment }}" hint-placeholder-val="{{ false }}">
       <div>
         <h2 style="margin:0 0 20px;font-size:25px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ docLead }}</h2>
-        <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:14px;text-wrap:pretty">
+        <div style="font-size:16.5px;font-weight:500;line-height:1.9;color:#22303E;display:flex;flex-direction:column;gap:14px;text-wrap:pretty">
           <sc-for list="{{ docIntro }}" as="dp" hint-placeholder-count="2">
             <p style="margin:0">{{ dp }}</p>
           </sc-for>
@@ -915,7 +915,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <sc-if value="{{ showTherapy }}" hint-placeholder-val="{{ false }}">
       <div>
         <h2 style="margin:0 0 20px;font-size:25px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ docLead }}</h2>
-        <div style="font-size:16.5px;line-height:1.9;color:#33414F;display:flex;flex-direction:column;gap:14px;text-wrap:pretty">
+        <div style="font-size:16.5px;font-weight:500;line-height:1.9;color:#22303E;display:flex;flex-direction:column;gap:14px;text-wrap:pretty">
           <sc-for list="{{ docIntro }}" as="tp" hint-placeholder-count="2">
             <p style="margin:0">{{ tp }}</p>
           </sc-for>
