@@ -91,7 +91,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [style*="padding: 104px 24px"]{padding-top:56px !important;padding-bottom:56px !important}
   [style*="padding: 104px 24px 0px"]{padding-bottom:0 !important}
   [style*="24px 104px"]{padding-bottom:56px !important}
-  [style*="margin-top: 104px"]{margin-top:56px !important}
+  [style*="margin-top: 72px"]{margin-top:48px !important}
   [style*="padding: 100px 0px"]{padding-top:56px !important;padding-bottom:56px !important}
   [style*="padding: 72px 0px"]{padding-top:40px !important;padding-bottom:40px !important}
   [style*="padding: 56px 24px 104px"]{padding-top:32px !important;padding-bottom:56px !important}
@@ -105,8 +105,14 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [data-ascta]{flex-direction:column !important;align-items:flex-start !important;gap:20px !important;padding:26px 24px !important}
   /* 메인 퀵링크 */
   [style*="padding: 24px 26px; border-right"]{padding:18px 14px !important;gap:12px !important}
-  /* 히어로 높이 */
-  [style*="height: 520px"]{height:420px !important}
+  /* 히어로 : 글자 먼저, 팝업은 그 아래에서 옆으로 밀어 본다 */
+  [data-hero]{height:auto !important}
+  [data-heroin]{position:relative !important;inset:auto !important;min-height:376px;padding:44px 0 72px;box-sizing:border-box}
+  [data-herogrid]{grid-template-columns:minmax(0,1fr) !important;gap:28px !important}
+  [data-herotext]{order:-1}
+  [data-popups]{overflow-x:auto;gap:12px !important;margin:0 -24px;padding:0 24px 18px;scrollbar-width:none}
+  [data-popups]::-webkit-scrollbar{display:none}
+  [data-popup]{flex:1 0 78% !important;max-width:100% !important;box-shadow:0 6px 16px rgba(23,56,94,0.14) !important}
   /* 말줄임(ellipsis) flex 자식이 좁은 화면에서 줄어들 수 있게 → 가로 넘침 방지 */
   [style*="text-overflow: ellipsis"]{min-width:0 !important}
   /* grid/flex 자식의 기본 min-width:auto 때문에 트랙 밖으로 삐져나오는 것 방지 */
@@ -189,24 +195,44 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
 <main>
   <!-- 히어로 ──────────────────────────────────────────────────────────────
-       센터 요청(2026-11): 대문에 아이들 사진을 쓰지 않는다.  배경은 브랜드 그라데이션이고,
-       관리자에서 'hero-space'(센터 공간·전경) 사진을 올린 경우에만 오른쪽 패널로 들어간다. -->
-  <section style="position:relative;height:520px;background:linear-gradient(115deg,#DCEDFB 0%,#E8F5FA 50%,#DDF4EC 100%);overflow:hidden">
+       센터 요청(2026-11): 대문에 아이들 사진을 쓰지 않는다.  배경은 브랜드 그라데이션.
+       센터 요청(수정3, 2026-12): 글자는 오른쪽, 왼쪽 빈 공간에 팝업(최대 3개).
+       팝업이 없을 때는 관리자가 올린 'hero-space'(센터 공간·전경) 사진이 왼쪽에 들어간다. -->
+  <section data-hero style="position:relative;height:520px;background:linear-gradient(115deg,#DCEDFB 0%,#E8F5FA 50%,#DDF4EC 100%);overflow:hidden">
     <div style="position:absolute;top:-140px;right:-60px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(63,185,165,0.12),rgba(63,185,165,0) 70%);pointer-events:none"></div>
     <div style="position:absolute;bottom:-180px;left:-80px;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle,rgba(33,104,180,0.15),rgba(33,104,180,0) 70%);pointer-events:none"></div>
-    <div style="position:absolute;inset:0;display:flex;align-items:center">
-      <div style="max-width:1200px;margin:0 auto;width:100%;padding:0 24px;display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:center">
+    <div data-heroin style="position:absolute;inset:0 0 44px;display:flex;align-items:center">
+      <div data-herogrid style="max-width:1200px;margin:0 auto;width:100%;padding:0 24px;display:grid;grid-template-columns:1.3fr 1fr;gap:56px;align-items:center">
         <div>
+          <sc-if value="{{ hasPopups }}" hint-placeholder-val="{{ false }}">
+            <div data-popups style="display:flex;gap:16px;align-items:stretch">
+              <sc-for list="{{ popups }}" as="pu" hint-placeholder-count="3">
+                <div data-popup style="flex:1 1 0;min-width:0;max-width:300px;display:flex;flex-direction:column;background:#FFFFFF;border-radius:16px;box-shadow:0 14px 32px rgba(23,56,94,0.18);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere">
+                  <div style="position:relative;background:{{ pu.color }};padding:16px 38px 16px 18px;color:#FFFFFF">
+                    <div style="font-size:12px;font-weight:700;margin-bottom:5px">{{ pu.badge }}</div>
+                    <div style="font-size:16px;font-weight:800;line-height:1.45">{{ pu.title }}</div>
+                    <div onClick="{{ pu.close }}" role="button" aria-label="팝업 닫기" title="닫기" style="position:absolute;top:6px;right:6px;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;line-height:1;cursor:pointer" style-hover="background:rgba(255,255,255,0.2)">×</div>
+                  </div>
+                  <div style="flex:1;display:flex;flex-direction:column;padding:16px 18px 18px">
+                    <div style="flex:1;max-height:138px;overflow:auto;font-size:14px;color:#33414F;line-height:1.65;margin-bottom:14px">{{ pu.body }}</div>
+                    <div onClick="{{ pu.go }}" style="border:1px solid {{ pu.color }};color:{{ pu.color }};text-align:center;font-size:13.5px;font-weight:700;padding:9px 6px;border-radius:10px;cursor:pointer" style-hover="background:#F4FAF9">{{ pu.cta }}</div>
+                  </div>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ heroHasPhoto }}" hint-placeholder-val="{{ false }}">
+            <div style="height:330px;border-radius:24px;border:1px solid #FFFFFF;box-shadow:0 18px 40px rgba(23,56,94,0.16);background-image:{{ heroPhotoBg }};background-size:cover;background-position:center"></div>
+          </sc-if>
+        </div>
+        <div data-herotext>
           <h1 style="margin:0 0 14px;font-size:42px;line-height:1.3;font-weight:800;color:#17385E;letter-spacing:-0.5px;text-wrap:pretty">마음이 자라고,<br>삶이 피어나는 곳</h1>
-          <p style="margin:0 0 28px;font-size:17px;line-height:1.7;color:#33414F;text-wrap:pretty">마음의 이해에서 치유와 회복으로, 그리고 건강한 성장으로.<br>아이와 청소년, 부모와 가족이 함께 성장하는 전문 심리상담센터입니다.</p>
+          <p style="margin:0 0 28px;font-size:17px;line-height:1.7;color:#33414F;word-break:keep-all;text-wrap:pretty">마음의 이해에서 치유와 회복으로, 그리고 건강한 성장으로.<br>아이와 청소년, 부모와 가족이 함께 성장하는 전문 심리상담센터입니다.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap">
             <div onClick="{{ goAbout }}" style="background:#2168B4;color:#FFFFFF;font-size:15px;font-weight:700;padding:13px 26px;border-radius:26px;cursor:pointer" style-hover="background:#17385E">센터 소개 보기</div>
             <div onClick="{{ goApply }}" style="background:#FFFFFF;border:1px solid #B9CDE0;color:#17385E;font-size:15px;font-weight:700;padding:13px 26px;border-radius:26px;cursor:pointer" style-hover="background:#F4FAF9">상담 신청</div>
           </div>
         </div>
-        <sc-if value="{{ heroHasPhoto }}" hint-placeholder-val="{{ false }}">
-          <div style="height:330px;border-radius:24px;border:1px solid #FFFFFF;box-shadow:0 18px 40px rgba(23,56,94,0.16);background-image:{{ heroPhotoBg }};background-size:cover;background-position:center"></div>
-        </sc-if>
       </div>
     </div>
   </section>
@@ -223,32 +249,9 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     </div>
   </section>
 
-  <!-- 공지사항 (메인) — 관리자 '공지사항' 게시판 최신 5건.  제목을 누르면 글로 이동 -->
-  <section style="max-width:1200px;margin:0 auto;padding:104px 24px 0">
-    <div data-sechead>
-      <div data-eyebrow>NOTICE</div>
-      <h2>공지사항</h2>
-      <div data-secmore onClick="{{ goNotice }}">전체 보기 <span style="font-size:17px">→</span></div>
-    </div>
-    <div style="border-top:2px solid #17385E">
-      <sc-for list="{{ notices }}" as="n" hint-placeholder-count="5">
-        <div onClick="{{ n.onClick }}" style="display:flex;align-items:center;gap:14px;padding:16px 6px;border-bottom:1px solid #EDF2F7;cursor:pointer" style-hover="background:#F8FBFD">
-          <sc-if value="{{ n.pinned }}" hint-placeholder-val="{{ false }}">
-            <span style="font-size:11px;font-weight:800;color:#FFFFFF;background:#C94F44;padding:4px 10px;border-radius:10px;flex:none">주요공지</span>
-          </sc-if>
-          <sc-if value="{{ n.isNew }}" hint-placeholder-val="{{ false }}">
-            <span style="font-size:10.5px;font-weight:800;color:#FFFFFF;background:#3FB9A5;padding:3px 8px;border-radius:9px;flex:none">NEW</span>
-          </sc-if>
-          <span style="flex:1;font-size:15px;color:#22303E;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ n.title }}</span>
-          <span style="font-size:13px;color:#9AAABB;flex:none">{{ n.date }}</span>
-        </div>
-      </sc-for>
-    </div>
-  </section>
-
   <!-- 상담 및 프로그램 (메인) — menu.js 의 03 하위 메뉴와 content-pages.js 원고에서 생성.
        메뉴가 바뀌면 이 영역도 자동으로 따라간다. -->
-  <section style="background:#EAF3FB;margin-top:104px;padding:100px 0">
+  <section style="background:#EAF3FB;margin-top:72px;padding:100px 0">
     <div style="max-width:1200px;margin:0 auto;padding:0 24px">
       <div data-sechead>
         <div data-eyebrow>PROGRAMS</div>
@@ -287,35 +290,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           </div>
         </div>
       </sc-for>
-    </div>
-  </section>
-
-
-  <!-- 자주 묻는 질문 (메인) — 관리자 '자주 묻는 질문'에 등록된 내용 상위 5개 -->
-  <section style="background:#F5F8FB;padding:100px 0">
-    <div style="max-width:1200px;margin:0 auto;padding:0 24px">
-      <div data-sechead>
-        <div data-eyebrow>FAQ</div>
-        <h2>자주 묻는 질문</h2>
-        <div data-secmore onClick="{{ goFaq }}">전체 보기 <span style="font-size:17px">→</span></div>
-      </div>
-      <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:18px;padding:8px 28px">
-        <sc-for list="{{ faqHome }}" as="fh" hint-placeholder-count="5">
-          <div style="padding:20px 0;border-bottom:1px solid #EDF2F7">
-            <div style="display:flex;gap:14px;align-items:flex-start">
-              <span style="flex:none;width:26px;height:26px;border-radius:50%;background:#2168B4;color:#FFFFFF;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">Q</span>
-              <span style="flex:1;min-width:0;font-size:15.5px;font-weight:700;color:#22303E;line-height:1.6">{{ fh.q }}</span>
-            </div>
-            <sc-if value="{{ fh.hasAnswer }}" hint-placeholder-val="{{ false }}">
-              <div style="display:flex;gap:14px;align-items:flex-start;margin-top:10px">
-                <span style="flex:none;width:26px;height:26px;border-radius:50%;background:#E6F6F3;color:#2FA490;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center">A</span>
-                <div style="flex:1;min-width:0;font-size:15px;line-height:1.8;color:#33414F;white-space:pre-line;text-wrap:pretty">{{ fh.a }}</div>
-              </div>
-            </sc-if>
-          </div>
-        </sc-for>
-        <div onClick="{{ goApply }}" style="padding:20px 0 22px;font-size:14px;color:#7A8CA0">찾는 답이 없으시면 <b style="color:#2168B4;cursor:pointer">전화(02-3477-7942) 또는 상담 신청</b>으로 문의해 주세요.</div>
-      </div>
     </div>
   </section>
 
@@ -843,16 +817,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         <iframe title="센터 위치 지도" src="https://www.google.com/maps?q=37.5017830,127.0111450(%EC%84%9C%EC%9A%B8%EC%95%84%EB%8F%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%83%81%EB%8B%B4%EC%84%BC%ED%84%B0)&z=17&output=embed" width="100%" height="420" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
-    <!-- 긴급 위기 안내 -->
-    <h2 style="margin:44px 0 16px;font-size:21px;font-weight:800;color:#17385E">긴급 위기 안내</h2>
-    <div style="background:#F8FBFD;border:1px solid #E3EAF1;border-radius:16px;padding:22px 24px">
-      <div style="font-size:15px;line-height:1.75;color:#33414F;text-wrap:pretty">자해·자살 등 즉각적인 안전 확보가 필요한 위기 상황일 경우, 아래 번호로 먼저 연락해 주세요.</div>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
-        <sc-for list="{{ applyCrisis }}" as="cr" hint-placeholder-count="4">
-          <a href="{{ cr.href }}" style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:12px;padding:10px 16px;font-size:14px;color:#33414F;text-decoration:none">{{ cr.label }} <b style="font-size:15.5px;color:#C94F44">{{ cr.tel }}</b></a>
-        </sc-for>
-      </div>
-    </div>
       </div>
     </sc-if>
 
@@ -1072,7 +1036,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
             <span onClick="{{ goPrograms }}" style="cursor:pointer" style-hover="color:#FFFFFF">프로그램 안내</span>
             <span onClick="{{ goApply }}" style="cursor:pointer" style-hover="color:#FFFFFF">상담·문의</span>
-            <span style="cursor:pointer" style-hover="color:#FFFFFF">자료실</span>
           </div>
         </div>
         <sc-if value="{{ hasSnsAccounts }}" hint-placeholder-val="{{ true }}">
@@ -1096,23 +1059,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     </div>
   </div>
 </footer>
-
-<!-- 팝업 배너 -->
-<sc-if value="{{ popupVisible }}" hint-placeholder-val="{{ false }}">
-  <div style="position:fixed;left:28px;bottom:28px;width:320px;background:#FFFFFF;border-radius:18px;box-shadow:0 18px 44px rgba(23,56,94,0.28);overflow:hidden;z-index:100">
-    <div style="background:linear-gradient(120deg,#2168B4,#3FB9A5);padding:22px 24px 20px;color:#FFFFFF">
-      <div style="font-size:11.5px;font-weight:800;letter-spacing:1.5px;opacity:0.85;margin-bottom:6px">{{ popupBadge }}</div>
-      <div style="font-size:17px;font-weight:800;line-height:1.45">{{ popupTitle }}</div>
-    </div>
-    <div style="padding:18px 24px 20px">
-      <div style="font-size:14px;color:#33414F;line-height:1.6;margin-bottom:14px">{{ popupBody }}</div>
-      <div style="display:flex;gap:8px">
-        <div onClick="{{ popupGo }}" style="flex:1;background:#2168B4;color:#FFFFFF;text-align:center;font-size:13.5px;font-weight:700;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#17385E">{{ popupCta }}</div>
-        <div onClick="{{ closePopup }}" style="flex:1;border:1px solid #DCE6EF;color:#7A8CA0;text-align:center;font-size:13.5px;font-weight:600;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#F5F8FB">닫기</div>
-      </div>
-    </div>
-  </div>
-</sc-if>
 
 </div>
 </x-dc>
@@ -1144,8 +1090,8 @@ function routePath(r) {
 }
 
 class Component extends DCLogic {
-  state = { route: routeFromPath(location.pathname), popupClosed: false, archiveTab: 0, newsTab: 0,
-            navOpen: false, remotePosts: null, postsLoaded: false, remoteFiles: null, remoteBanner: null,
+  state = { route: routeFromPath(location.pathname), popupClosed: {}, archiveTab: 0, newsTab: 0,
+            navOpen: false, remotePosts: null, postsLoaded: false, remoteFiles: null, banners: null,
             slots: {}, sns: [] };
   go(sec, sub, id) {
     var r = sec === 'home'
@@ -1182,9 +1128,7 @@ class Component extends DCLogic {
     const j = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
     j('/api/posts').then((d) => { this.setState(Array.isArray(d) ? { remotePosts: d, postsLoaded: true } : { postsLoaded: true }); });
     j('/api/files').then((d) => { if (Array.isArray(d)) this.setState({ remoteFiles: d }); });
-    j('/api/banners?enabled=1').then((d) => {
-      if (Array.isArray(d) && d.length) this.setState({ remoteBanner: d[0] });
-    });
+    j('/api/banners?enabled=1').then((d) => { this.setState({ banners: Array.isArray(d) ? d : [] }); });
     // 히어로 사진은 image-slot 컴포넌트가 아니라 배경으로 직접 그리므로 슬롯 맵을 따로 읽는다
     j('/api/image-slots').then((d) => { if (d && typeof d === 'object') this.setState({ slots: d }); });
     // SNS 링크(센터가 관리자에서 등록) — 없으면 관련 영역은 렌더하지 않는다
@@ -1270,21 +1214,20 @@ class Component extends DCLogic {
                      id: p.id, onClick: go('guide', postTarget(b), String(p.id)) };
           }))
       : newsDataDefault;
-    // 홈 '공지사항' 위젯: 공지사항 게시판 최신 5건
-    const noticesDefault = C.noticesDefault || [];
-    const notices = this.state.remotePosts
-      ? newsData[0].slice(0, 5).map((n) => ({ pinned: n.pinned, isNew: n.isNew, title: n.title, date: n.date, onClick: n.onClick }))
-      : noticesDefault;
-    // 메인 팝업: 가장 최근 '주요공지' 글 → 없으면 관리자가 켜 둔 팝업 배너 → 둘 다 없으면 띄우지 않는다.
-    // 공지를 읽어온 뒤에 띄워 배너가 잠깐 보였다 바뀌는 일을 막는다.
-    const rb = this.state.remoteBanner;
-    const pinnedPost = (this.state.remotePosts || []).filter((p) => p.status === PINNED && boardMeta[p.board])[0];
+    // 메인 팝업(최대 3개): '주요공지' 글(최신순) → 남는 자리는 관리자가 켜 둔 팝업(최신순).
+    // 둘 다 읽어온 뒤에 띄워 잠깐 보였다 바뀌는 일을 막는다.  닫은 팝업은 이번 방문 동안 다시 뜨지 않는다.
     const clip = (t, n) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n) + '…' : x; };
-    const popup = !this.state.postsLoaded ? null
-      : pinnedPost ? { badge: '주요 공지', title: pinnedPost.title, body: clip(pinnedPost.body, 90), cta: '자세히 보기',
-                       go: go('guide', postTarget(pinnedPost.board), String(pinnedPost.id)) }
-      : rb ? { badge: rb.badge || '안내', title: rb.title || '', body: rb.body_text || '', cta: '상담 신청하기', go: go('guide', 'apply') }
-      : null;
+    const POPUP_COLORS = ['#2168B4', '#1F7482', '#6A4FA8'];
+    const popups = !(this.props.showPopup ?? true) || !this.state.postsLoaded || !this.state.banners ? []
+      : (this.state.remotePosts || []).filter((p) => p.status === PINNED && boardMeta[p.board])
+          .map((p) => ({ key: 'post' + p.id, badge: '주요 공지', title: p.title, body: clip(p.body, 70), cta: '자세히 보기',
+                         go: go('guide', postTarget(p.board), String(p.id)) }))
+          .concat(this.state.banners.map((b) => ({ key: 'banner' + b.id, badge: b.badge || '안내', title: b.title || '', body: b.body_text || '',
+                                                   cta: '상담 신청하기', go: go('guide', 'apply') })))
+          .slice(0, 3)
+          .map((p, i) => ({ ...p, color: POPUP_COLORS[i],
+                            close: () => this.setState({ popupClosed: { ...this.state.popupClosed, [p.key]: true } }) }))
+          .filter((p) => !this.state.popupClosed[p.key]);
 
     // ── 게시글 상세 (공지사항 · 센터 소식) ──
     const allPosts = this.state.remotePosts || [];
@@ -1400,7 +1343,7 @@ class Component extends DCLogic {
       values: C.values, missions: C.missions,
       history: (C.history || []).map((h) => ({ ...h, items: h.items.map((it) => ({ ...it, mm: it.mm ? it.mm + '\u00a0\u00a0' : '' })) })),
       rooms: C.rooms, experts, galleryGroups,
-      heroHasPhoto: !!heroPhoto, heroPhotoBg: heroPhoto ? 'url("' + heroPhoto + '")' : 'none',
+      heroHasPhoto: !!heroPhoto && !popups.length, heroPhotoBg: heroPhoto ? 'url("' + heroPhoto + '")' : 'none',
       snsAccounts, snsPosts,
       hasSnsAccounts: snsAccounts.length > 0, hasSnsPosts: snsPosts.length > 0,
       archiveTabs: pill(['센터 자료', '부모교육 자료', '영상자료'], arTab, (i) => ({ archiveTab: i })),
@@ -1409,7 +1352,7 @@ class Component extends DCLogic {
       greetingParas: (C.greeting || {}).paras || [],
       introParas: (C.intro || {}).paras || [],
       introPillars: (C.intro || {}).pillars || [],
-      applyTitle: apply.title || '', applyLead: apply.lead || '', applyNotes: apply.notes || [], applyCrisis: apply.crisis || [],
+      applyTitle: apply.title || '', applyLead: apply.lead || '', applyNotes: apply.notes || [],
       booksFeaturedTitle: books.featuredTitle || '', booksFeatured: books.featured || [], booksGroups: books.groups || [],
       icPhone: ic('phone', '#2FA490'), icChat: ic('chat', '#2168B4'), icPin: ic('pin', '#B07A2A'),
       icCheck: ic('check', '#FFFFFF', 3),
@@ -1425,7 +1368,6 @@ class Component extends DCLogic {
       processDetail: C.processDetail || [], processNote: C.processNote || '',
       faqItems: C.faqItems || [], faqNote: C.faqNote || '',
       noticeList: newsData[0] || [],
-      goNotice: go('guide', 'notice'),
       goBackList: go('guide', r.sub === 'news' ? 'news' : 'notice'),
       postTitle: curPost ? curPost.title : '',
       postDate: curPost ? fmtDate(curPost.created_at) : '',
@@ -1435,7 +1377,6 @@ class Component extends DCLogic {
       postBodyLines,
       postHasBody: postBodyLines.join('').trim().length > 0,
       faqList, faqNoAnswers: !faqList.some((f) => f.hasAnswer),
-      faqHome: faqList.slice(0, 5), goFaq: go('guide', 'faq'),
       // 02·03 상세 페이지 바인딩 (원고가 있는 하위페이지만 채워진다)
       docLead: doc ? doc.lead : '',
       docIntro: doc ? doc.intro : [],
@@ -1471,19 +1412,14 @@ class Component extends DCLogic {
       quickLinks: [
         { icon: ic('chat', '#2168B4'), bg: '#EAF3FB', fg: '#2168B4', title: '상담 신청', onClick: go('guide', 'apply') },
         { icon: ic('list', '#2FA490'), bg: '#E6F6F3', fg: '#2FA490', title: '집중 프로그램', onClick: go('intensive') },
-        { icon: ic('book', '#B07A2A'), bg: '#FBF1E1', fg: '#B07A2A', title: '부모교육 자료', onClick: go('guide', 'archive') },
+        { icon: ic('bell', '#B07A2A'), bg: '#FBF1E1', fg: '#B07A2A', title: '공지사항', onClick: go('guide', 'notice') },
         { icon: ic('pin', '#7A5FB8'), bg: '#F0EBFA', fg: '#7A5FB8', title: '오시는 길', onClick: go('about', 'directions') }
       ],
       services: C.services,
-      notices,
       events: C.events,
       partners: C.partners,
       showDonation: this.props.showDonation ?? true,
-      // 팝업 내용은 위 popup 에서 결정.  showPopup prop이 꺼지면 숨김.
-      popupVisible: (this.props.showPopup ?? true) && !this.state.popupClosed && r.sec === 'home' && !!popup,
-      popupBadge: popup ? popup.badge : '', popupTitle: popup ? popup.title : '', popupBody: popup ? popup.body : '',
-      popupCta: popup ? popup.cta : '', popupGo: popup ? popup.go : go('home'),
-      closePopup: () => this.setState({ popupClosed: true })
+      popups, hasPopups: popups.length > 0
     };
   }
 }

@@ -45,13 +45,13 @@
     ]),
     sec('intensive', '집중 프로그램', '특화 영역별로 평가·상담·부모지원을 묶은 통합 프로그램입니다.', []),
     sec('outreach', '외부기관 교육·집단상담', '학교·복지기관 등과 연계한 집단 교육 및 집단 상담입니다.', []),
+    // 자주 묻는 질문(faq)·자료실(archive)은 센터 요청(수정3, 2026-12-30)으로 메뉴에서 뺐다.
+    // 화면은 index.html 에 남아 있어, sub('faq', '자주 묻는 질문', true) 처럼 한 줄을 다시 넣으면 되살아난다.
     sec('guide', '상담 안내 및 센터 소식', '상담 신청 방법과 센터의 새로운 소식을 안내합니다.', [
       sub('apply', '상담 신청', true),
       sub('process', '상담 절차', true),
       sub('notice', '공지사항', true),
       sub('books', '책 소개', true),
-      sub('faq', '자주 묻는 질문', true),
-      sub('archive', '자료실', true),
       sub('news', '센터 소식', true)
     ])
   ];
@@ -62,7 +62,7 @@
     business: 'about/intro',
     rooms: 'about/facility',
     programs: 'intensive',
-    archive: 'guide/archive',
+    archive: 'guide/notice',
     news: 'guide/news',
     apply: 'guide/apply'
   };

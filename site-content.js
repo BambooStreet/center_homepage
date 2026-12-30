@@ -15,7 +15,8 @@
     link: 'M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7 M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7',
     heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z',
     shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 11.5l2 2 4-4',
-    check: 'M5 12.5l4.5 4.5L19 7.5'
+    check: 'M5 12.5l4.5 4.5L19 7.5',
+    bell: 'M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9 M13.7 21a2 2 0 0 1-3.4 0'
   };
   // DC 런타임은 <svg> 내부 {{ }} 바인딩을 처리하지 않으므로, 아이콘을 색을 구워넣은
   // data:image/svg+xml URI 로 만들어 <img src="{{ icon }}"> 로 렌더한다 (src 바인딩은 동작).
@@ -63,13 +64,6 @@
     ]
   ];
 
-  const noticesDefault = [
-    { isNew: true, title: '2026년 하반기 사회성 그룹치료 참가자 모집 안내', date: '2026.07.14' },
-    { isNew: true, title: '7월 부모교육 특강 「사춘기 자녀와 대화하기」 참가 안내', date: '2026.07.10' },
-    { isNew: false, title: '여름방학 프로그램 운영 일정 안내', date: '2026.07.03' },
-    { isNew: false, title: '센터 홈페이지 리뉴얼 오픈 안내', date: '2026.06.27' },
-    { isNew: false, title: '6월 후원자 소식지 발간', date: '2026.06.20' }
-  ];
 
   // ── 01-1 인사말 ──  원고 출처: docs/홈페이지 내용_수정2.pdf (01-1)
   const greeting = {
@@ -231,11 +225,7 @@
     notes: [
       { title: '비밀 보장', desc: '말씀해 주신 모든 정보와 상담 내용은 관련 법령과 윤리 규정에 따라 철저히 비밀이 보장됩니다.' },
       { title: '변경 및 취소', desc: '예약 일정 변경이나 취소는 원활한 상담 운영을 위해 최소 1~2일 전까지 연락 부탁드립니다.' }
-    ],
-    crisis: [
-      { label: '자살예방상담전화', tel: '109' }, { label: '정신건강상담전화', tel: '1577-0199' },
-      { label: '청소년전화', tel: '1388' }, { label: '응급', tel: '119' }
-    ].map((c) => ({ ...c, href: 'tel:' + c.tel.replace(/-/g, '') }))
+    ]
   };
 
   // ── 06-2 상담 절차 ──  원고 출처: docs/홈페이지 내용_수정2.pdf (06-2)
@@ -264,7 +254,7 @@
   const faqNote = '답변은 센터 운영 기준을 확인해 순차적으로 올릴 예정입니다. 급한 문의는 전화로 주시면 바로 안내해 드립니다.';
 
   window.SCYC_CONTENT = {
-    archiveDefault, newsDefault, noticesDefault,
+    archiveDefault, newsDefault,
     values, missions, history, rooms, videos,
     galleryGroups, greeting, intro, apply,
     intensivePrograms, outreachPrograms, processDetail, processNote, faqItems, faqNote,
