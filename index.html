@@ -1,8 +1,24 @@
 <!DOCTYPE html>
-<html>
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- SEO:START 메인(/) 기본값.  서브페이지는 api/page.js 가 이 구간을 페이지별 값으로 바꿔 내려준다.
+     도메인이 바뀌면 이 구간의 주소 3곳과 robots.txt 를 고친다 (서브페이지·사이트맵은 canonical 주소를 따라간다). -->
+<title>서울아동청소년센터 | 아동·청소년 심리상담 전문기관</title>
+<meta name="description" content="아이와 청소년, 부모와 가족이 함께 성장하는 전문 심리상담센터입니다. 심리평가, 놀이·언어·인지학습 치료, 청소년 상담, 부모 및 가족상담을 운영합니다.">
+<link rel="canonical" href="https://center-homepage-sooty.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="서울아동청소년센터">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="서울아동청소년센터 | 아동·청소년 심리상담 전문기관">
+<meta property="og:description" content="아이와 청소년, 부모와 가족이 함께 성장하는 전문 심리상담센터입니다. 심리평가, 놀이·언어·인지학습 치료, 청소년 상담, 부모 및 가족상담을 운영합니다.">
+<meta property="og:url" content="https://center-homepage-sooty.vercel.app/">
+<meta property="og:image" content="https://center-homepage-sooty.vercel.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!-- SEO:END -->
 <script src="/support.js"></script>
 </head>
 <body>
@@ -13,6 +29,7 @@
 <script src="/menu.js"></script>
 <script src="/site-content.js"></script>
 <script src="/content-pages.js"></script>
+<script src="/seo.js"></script>
 <style>
 body{margin:0;background:#F5F8FB;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#22303E;-webkit-font-smoothing:antialiased}
 a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:underline}
@@ -1029,7 +1046,16 @@ class Component extends DCLogic {
     this.setState({ route: r, navOpen: false });
     window.scrollTo(0, 0);
   }
+  // 브라우저 탭 제목을 현재 페이지에 맞춘다 (문구는 seo.js)
+  syncTitle() {
+    if (!window.SCYC_SEO) return;
+    var r = this.state.route;
+    var post = r.id ? (this.state.remotePosts || []).filter((p) => String(p.id) === r.id)[0] : null;
+    document.title = window.SCYC_SEO.metaFor(r, post).title;
+  }
+  componentDidUpdate() { this.syncTitle(); }
   componentDidMount() {
+    this.syncTitle();
     // 구 경로(/rooms 등)·잘못된 하위 경로로 들어온 경우 정식 주소로 조용히 교체
     var canon = routePath(this.state.route);
     try { if (location.pathname !== canon) history.replaceState({}, '', canon); } catch (e) {}

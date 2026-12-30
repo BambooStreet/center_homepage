@@ -2,11 +2,15 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": {
+    "api/page.js": { "includeFiles": "{index.html,menu.js,content-pages.js,seo.js}" },
+    "api/sitemap.js": { "includeFiles": "{index.html,menu.js,content-pages.js,seo.js}" }
+  },
   "rewrites": [
     { "source": "/.image-slots.state.json", "destination": "/api/image-slots" },
-    { "source": "/(about|assessment|therapy|intensive|outreach|guide)", "destination": "/index.html" },
-    { "source": "/(about|assessment|therapy|intensive|outreach|guide)/(.*)", "destination": "/index.html" },
-    { "source": "/(business|rooms|programs|archive|news|apply)", "destination": "/index.html" }
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/:section(about|assessment|therapy|intensive|outreach|guide|business|rooms|programs|archive|news|apply)", "destination": "/api/page?path=/:section" },
+    { "source": "/:section(about|assessment|therapy|intensive|outreach|guide|business|rooms|programs|archive|news|apply)/:rest(.*)", "destination": "/api/page?path=/:section/:rest" }
   ],
   "headers": [
     {

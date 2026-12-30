@@ -7,8 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-// .env.local 로드
-for (const line of fs.readFileSync('.env.local', 'utf8').split('\n')) {
+// .env.local 로드 (없으면 DB 없이 화면만 확인 — 게시글 등은 기본값으로 보인다)
+for (const line of (fs.existsSync('.env.local') ? fs.readFileSync('.env.local', 'utf8') : '').split('\n')) {
   const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
   if (!m) continue;
   let v = m[2].trim();
@@ -19,7 +19,7 @@ process.env.NODE_ENV = 'development';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const PORT = process.env.PORT || 3000;
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.css': 'text/css', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg' };
 
 // 핸들러 캐시 (매 요청 새로 import → 코드 수정 즉시 반영)
 async function loadHandler(name) {
@@ -47,6 +47,15 @@ const server = http.createServer(async (req, res) => {
 
   // rewrite: image-slot.js가 읽는 상태 파일 → API
   if (pathname === '/.image-slots.state.json') pathname = '/api/image-slots';
+  if (pathname === '/sitemap.xml') pathname = '/api/sitemap';
+
+  // rewrite: 서브페이지 경로(2단 포함) → 페이지별 제목·OG 태그를 채워 주는 api/page
+  const SPA_SECTIONS = ['about', 'assessment', 'therapy', 'intensive', 'outreach', 'guide',
+                        'business', 'rooms', 'programs', 'archive', 'news', 'apply'];
+  if (SPA_SECTIONS.includes(pathname.split('/')[1])) {
+    u.searchParams.set('path', pathname);
+    pathname = '/api/page';
+  }
 
   // API 라우팅
   if (pathname.startsWith('/api/')) {
@@ -63,12 +72,6 @@ const server = http.createServer(async (req, res) => {
       return res.end(JSON.stringify({ error: 'dev server: ' + e.message }));
     }
   }
-
-  // SPA 라우팅: 서브페이지 경로(2단 포함)는 index.html 서빙 (vercel.json rewrite 와 동일)
-  const SPA_SECTIONS = ['about', 'assessment', 'therapy', 'intensive', 'outreach', 'guide'];
-  const LEGACY_ROUTES = ['business', 'rooms', 'programs', 'archive', 'news', 'apply'];
-  const seg1 = pathname.slice(1).split('/')[0];
-  if (SPA_SECTIONS.includes(seg1) || LEGACY_ROUTES.includes(seg1)) pathname = '/';
 
   // 정적 파일 (cleanUrls: /admin → admin.html)
   let file = pathname === '/' ? 'index.html' : pathname.slice(1);

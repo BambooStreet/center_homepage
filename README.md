@@ -15,6 +15,9 @@ Design Canvas 런타임(`support.js`)이 브라우저에서 React를 CDN으로 �
 ├── menu.js          # 전체 메뉴 트리(6대 메뉴 + 하위) — 네비·LNB·라우팅의 단일 출처
 ├── site-content.js  # 공통 문구·데이터 (인사말, 핵심가치, 04·05 표 등)
 ├── content-pages.js # 02 심리평가 · 03 상담 및 프로그램 하위페이지 본문
+├── seo.js           # 페이지별 제목·설명 (탭 제목 + 검색·공유 미리보기)
+├── og-image.png     # 카톡·인스타 공유 대표 이미지 (1200×630)
+├── robots.txt       # 검색 로봇 안내 (사이트맵 주소)
 ├── support.js       # Design Canvas 런타임 (React를 CDN에서 로드)
 ├── image-slot.js    # 이미지 슬롯 컴포넌트 (배포 시 /api/image-slots 를 읽음)
 ├── api/             # 서버리스 함수 (Neon + Blob)
@@ -24,11 +27,14 @@ Design Canvas 런타임(`support.js`)이 브라우저에서 React를 CDN으로 �
 │   ├── files.js         # 자료실 메타 + Blob 삭제
 │   ├── banners.js       # 팝업·띠배너 CRUD
 │   ├── image-slots.js   # 이미지 슬롯 상태 (image-slot.js가 읽는 맵)
+│   ├── _seo.js          # 공용: 페이지 정보 계산, index.html 에 제목·OG 태그 채우기
+│   ├── page.js          # 서브페이지 HTML (페이지별 제목·OG 태그 포함)
+│   ├── sitemap.js       # /sitemap.xml 자동 생성
 │   ├── sns.js           # 블로그·인스타·유튜브 링크 CRUD (관리자 등록형)
 │   └── upload.js        # 파일→Blob 업로드 (base64 경유, auth)
 ├── schema.sql       # Neon 테이블 정의 (1회 실행)
 ├── package.json     # 서버리스 함수 의존성 (프론트는 빌드 없음)
-├── vercel.json      # cleanUrls + image-slots rewrite
+├── vercel.json      # cleanUrls + rewrite(서브페이지·사이트맵·image-slots)
 └── serve.json       # 로컬 정적 미리보기용 (API 없이 프론트만)
 ```
 
@@ -44,7 +50,7 @@ Design Canvas 런타임(`support.js`)이 브라우저에서 React를 CDN으로 �
 
 ### 환경변수
 
-`cp .env.local.example .env.local` 후 값 채우기 (배포 시 Vercel 대시보드에도 동일 등록):
+프로젝트 루트에 `.env.local` 파일을 만들고 값 채우기 (배포 시 Vercel 대시보드에도 동일 등록):
 
 | 변수 | 용도 |
 | --- | --- |
@@ -70,11 +76,13 @@ API(서버리스 함수)까지 로컬에서 구동합니다. **`npm run dev`** �
 
 ```bash
 npm install          # 최초 1회 (서버리스 함수 의존성)
-cp .env.local.example .env.local   # 값 채우기 (아래 환경변수 표 참고)
 npm run dev          # http://localhost:3000  (로그인 불필요)
 ```
 
 브라우저에서 `http://localhost:3000` (메인), `http://localhost:3000/admin` (관리자).
+
+`.env.local` 이 없어도 화면은 뜹니다. 이때 공지·자료실은 기본 예시로 보이고 관리자 로그인은 되지 않습니다.
+배포와 같은 DB 키를 넣으면 로컬 관리자에서 고친 내용이 **실제 사이트에 바로 반영**되니 주의하세요.
 
 프로덕션 런타임과 동일하게 확인하려면 Vercel CLI(로그인 필요)를 씁니다:
 
@@ -105,6 +113,8 @@ vercel --prod     # 프로덕션 배포
 | `/admin`   | `admin.html`  |
 
 서브페이지는 **2단 경로**(`/<대메뉴>/<하위메뉴>`)로, `index.html` 한 파일이 SPA로 처리합니다.
+주소로 직접 들어오면 `api/page.js` 가 `index.html` 에 그 페이지의 제목·OG 태그를 채워 내려줍니다.
+(rewrite 대상을 `/index.html` 로 두면 `cleanUrls` 때문에 배포 환경에서 404 가 납니다.)
 경로·메뉴 구성은 모두 `menu.js` 에서 나오므로 메뉴를 바꿀 때 라우팅 코드를 고칠 필요가 없습니다.
 
 | 대메뉴 | 경로 | 예시 |
@@ -124,3 +134,11 @@ vercel --prod     # 프로덕션 배포
 
 > 인라인 스타일을 미디어쿼리로 덮어쓸 때 주의: React 가 style 속성을
 > `min-width: 1200px` 처럼 **콜론 뒤 공백**으로 다시 써내므로 속성 선택자도 그 형태로 적어야 합니다.
+
+### 검색·공유(SEO)
+
+- **페이지 설명 수정**: `seo.js` 의 `DESC`. 심리평가·상담 하위페이지는 `content-pages.js` 원고에서 자동 생성됩니다.
+- **공유 이미지 교체**: `og-image.png` 를 같은 크기(1200×630)로 덮어씁니다.
+- **사이트맵**: `/sitemap.xml` 은 메뉴와 게시글에서 자동 생성됩니다. '준비 중' 페이지와
+  리뉴얼 때 넣은 예시 글(2026-07-17 등록 후 수정 안 된 글)은 검색에서 제외됩니다.
+- **도메인 변경 시**: `index.html` 상단 `SEO:START` 구간의 주소 3곳과 `robots.txt` 의 주소를 바꿉니다.

@@ -1,0 +1,6 @@
+# /api/ 는 막지 않는다: 검색 로봇이 화면을 그릴 때 공지사항 등을 여기서 불러온다.
+# 관리자 화면(/admin)은 admin.html 의 noindex 태그로 검색에서 제외한다.
+User-agent: *
+Allow: /
+
+Sitemap: https://center-homepage-sooty.vercel.app/sitemap.xml
