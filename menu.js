@@ -4,7 +4,7 @@
 //
 //   key    : URL 조각.  /센터소개 인사말 → /about/greeting
 //   label  : 화면에 보이는 이름
-//   desc   : 서브페이지 헤더의 한 줄 설명
+//   desc   : 대메뉴 한 줄 설명 (화면에는 안 나옴. seo.js 가 검색·공유 설명의 예비 문구로 쓴다)
 //   ready  : true 면 실제 내용이 붙은 페이지, 없으면 '준비 중' 카드가 뜬다
 (function () {
   const sec = (key, label, desc, children) => ({ key, label, desc, children: children || [] });

@@ -101,7 +101,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [data-sechead] h2{font-size:23px}
   [data-secmore]{position:static;justify-content:center;margin-top:10px;font-size:13.5px}
   [data-programs]{grid-template-columns:1fr !important}
-  [data-asbox]{padding:26px 22px !important}
+  [data-asbox]{padding:22px 20px !important}
   [data-ascta]{flex-direction:column !important;align-items:flex-start !important;gap:20px !important;padding:26px 24px !important}
   /* 메인 퀵링크 */
   [style*="padding: 24px 26px; border-right"]{padding:18px 14px !important;gap:12px !important}
@@ -363,7 +363,6 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <div style="max-width:1200px;margin:0 auto;padding:0 24px">
       <div style="font-size:13px;color:#8FA6C0;margin-bottom:10px">{{ crumb }}</div>
       <h1 style="margin:0;font-size:34px;font-weight:800;color:#FFFFFF;letter-spacing:-0.4px">{{ pageTitle }}</h1>
-      <p style="margin:12px 0 0;font-size:15.5px;color:#C4D4E6">{{ pageDesc }}</p>
     </div>
   </div>
   <!-- 하위메뉴 : 제목 아래 가로 한 줄, 스크롤해도 헤더 밑에 붙어 있음 (하위 메뉴가 있는 섹션에서만) -->
@@ -872,8 +871,8 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         </div>
 
         <!-- ① 우리 아이도 해당될까? -->
-        <div data-asbox style="margin-top:36px;background:#EFF8F6;border-radius:20px;padding:32px 36px">
-          <h3 style="margin:0 0 20px;font-size:20px;font-weight:800;color:#17385E">이런 경우에 도움이 됩니다</h3>
+        <h3 style="margin:40px 0 16px;font-size:20px;font-weight:800;color:#17385E">이런 경우에 도움이 됩니다</h3>
+        <div data-asbox style="background:#EFF8F6;border-radius:16px;padding:26px 28px">
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 40px">
             <sc-for list="{{ docCases }}" as="dc" hint-placeholder-count="4">
               <div style="display:flex;gap:12px;align-items:flex-start">
@@ -922,42 +921,61 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           </sc-for>
         </div>
 
-        <h3 style="margin:40px 0 16px;font-size:19px;font-weight:800;color:#17385E">주요 상담 영역</h3>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
-          <sc-for list="{{ docAreas }}" as="ta" hint-placeholder-count="4">
-            <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:14px;padding:18px 20px">
-              <div style="font-size:15.5px;font-weight:800;color:#2168B4;margin-bottom:6px">{{ ta.name }}</div>
-              <div style="font-size:15px;line-height:1.7;color:#33414F;text-wrap:pretty">{{ ta.desc }}</div>
-            </div>
-          </sc-for>
-        </div>
-
-        <sc-if value="{{ docHasPrograms }}" hint-placeholder-val="{{ true }}">
-        <h3 style="margin:40px 0 16px;font-size:19px;font-weight:800;color:#17385E">세부 프로그램</h3>
-        <div style="border:1px solid #DCE6EF;border-radius:16px;overflow:hidden">
-          <div data-thead style="display:grid;grid-template-columns:230px 1fr 1fr;background:#17385E;color:#FFFFFF;font-size:13.5px;font-weight:800">
-            <div style="padding:14px 20px">프로그램</div>
-            <div style="padding:14px 20px;border-left:1px solid rgba(255,255,255,0.18)">주요 대상 및 문제</div>
-            <div style="padding:14px 20px;border-left:1px solid rgba(255,255,255,0.18)">주요 목표</div>
+        <!-- ① 어떤 어려움을 다루나 -->
+        <h3 style="margin:40px 0 16px;font-size:20px;font-weight:800;color:#17385E">주요 상담 영역</h3>
+        <div data-asbox style="background:#EFF8F6;border-radius:16px;padding:26px 28px">
+          <div style="display:grid;grid-template-columns:{{ docAreaCols }};gap:18px 40px">
+            <sc-for list="{{ docAreas }}" as="ta" hint-placeholder-count="4">
+              <div style="display:flex;gap:12px;align-items:flex-start">
+                <span style="flex:none;width:22px;height:22px;border-radius:50%;background:#2FA490;display:flex;align-items:center;justify-content:center;margin-top:2px"><img src="{{ icCheck }}" width="14" height="14" alt="" style="display:block"></span>
+                <div style="min-width:0">
+                  <div style="font-size:16px;font-weight:800;line-height:1.6;color:#17385E">{{ ta.name }}</div>
+                  <div style="font-size:15px;line-height:1.65;color:#33414F;text-wrap:pretty">{{ ta.desc }}</div>
+                </div>
+              </div>
+            </sc-for>
           </div>
-          <sc-for list="{{ docPrograms }}" as="tg" hint-placeholder-count="5">
-            <div style="display:grid;grid-template-columns:230px 1fr 1fr;border-top:1px solid #EDF2F7;background:#FFFFFF" style-hover="background:#F8FBFD">
-              <div style="padding:16px 20px;font-size:15px;font-weight:700;color:#17385E">{{ tg.name }}</div>
-              <div style="padding:16px 20px;font-size:15px;line-height:1.7;color:#33414F;border-left:1px solid #EDF2F7;white-space:pre-line;text-wrap:pretty">{{ tg.target }}</div>
-              <div style="padding:16px 20px;font-size:15px;line-height:1.7;color:#33414F;border-left:1px solid #EDF2F7;white-space:pre-line;text-wrap:pretty">{{ tg.goal }}</div>
+        </div>
+
+        <!-- ② 어떤 프로그램이 있나 (내용이 긴 프로그램은 한 줄 전체를 쓰는 넓은 카드) -->
+        <sc-if value="{{ docHasPrograms }}" hint-placeholder-val="{{ true }}">
+        <h3 style="margin:44px 0 16px;font-size:20px;font-weight:800;color:#17385E">세부 프로그램</h3>
+        <div style="display:grid;grid-template-columns:{{ docProgramCols }};gap:16px">
+          <sc-for list="{{ docPrograms }}" as="tg" hint-placeholder-count="3">
+            <div data-tgcard style="grid-column:{{ tg.span }};background:#FFFFFF;border:1px solid #DCE6EF;border-radius:16px;padding:24px 26px">
+              <div style="font-size:17px;font-weight:800;line-height:1.5;color:#17385E;margin-bottom:16px;text-wrap:balance">{{ tg.name }}</div>
+              <div style="display:grid;grid-template-columns:{{ tg.cols }};gap:18px 40px">
+                <div style="min-width:0">
+                  <span style="display:inline-block;font-size:13px;font-weight:800;color:#2168B4;background:#EAF3FB;padding:4px 11px;border-radius:8px;margin-bottom:8px">주요 대상 및 문제</span>
+                  <sc-for list="{{ tg.targetLines }}" as="ln" hint-placeholder-count="1">
+                    <div style="display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.7;color:#33414F">
+                      <span style="display:{{ ln.dot }};flex:none;width:5px;height:5px;border-radius:50%;background:#9FB6CC;margin-top:10px"></span>
+                      <span style="min-width:0;text-wrap:pretty">{{ ln.text }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+                <div style="min-width:0">
+                  <span style="display:inline-block;font-size:13px;font-weight:800;color:#1E7F6F;background:#E6F6F3;padding:4px 11px;border-radius:8px;margin-bottom:8px">주요 목표</span>
+                  <sc-for list="{{ tg.goalLines }}" as="ln" hint-placeholder-count="1">
+                    <div style="display:flex;gap:9px;align-items:flex-start;font-size:15px;line-height:1.7;color:#33414F">
+                      <span style="display:{{ ln.dot }};flex:none;width:5px;height:5px;border-radius:50%;background:#9FB6CC;margin-top:10px"></span>
+                      <span style="min-width:0;text-wrap:pretty">{{ ln.text }}</span>
+                    </div>
+                  </sc-for>
+                </div>
+              </div>
             </div>
           </sc-for>
         </div>
-
         </sc-if>
 
-        <div style="margin-top:40px;background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:18px;padding:30px 32px;color:#FFFFFF">
-          <div style="font-size:18px;font-weight:800;margin-bottom:10px;text-wrap:pretty">{{ docHighlight }}</div>
-          <div style="font-size:15px;line-height:1.8;color:#C4D4E6;text-wrap:pretty">{{ docOutro }}</div>
-        </div>
-
-        <div style="margin-top:22px;display:flex;justify-content:flex-end">
-          <div onClick="{{ goApply }}" style="background:#2168B4;color:#FFFFFF;font-size:14px;font-weight:700;padding:12px 26px;border-radius:22px;cursor:pointer" style-hover="background:#17385E">상담 신청·문의</div>
+        <!-- ③ 마무리 문구 + 신청 버튼 -->
+        <div data-ascta style="margin-top:44px;background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:20px;padding:30px 36px;color:#FFFFFF;display:flex;align-items:center;justify-content:space-between;gap:36px">
+          <div style="min-width:0">
+            <div style="font-size:18px;font-weight:800;line-height:1.5;margin-bottom:8px;text-wrap:pretty">{{ docHighlight }}</div>
+            <div style="font-size:15px;line-height:1.75;color:#D3E0EC;text-wrap:pretty">{{ docOutro }}</div>
+          </div>
+          <div onClick="{{ goApply }}" style="flex:none;background:#FFFFFF;color:#17385E;font-size:15px;font-weight:800;padding:13px 28px;border-radius:26px;cursor:pointer" style-hover="background:#E6F6F3">상담 신청·문의 →</div>
         </div>
       </div>
     </sc-if>
@@ -1301,6 +1319,16 @@ class Component extends DCLogic {
               : r.sec === 'therapy' ? (PG.therapies || {})[r.sub]
               : null;
     const docTestN = ((doc && doc.tests) || []).length;
+    // 세부 프로그램: 원고에서 '· ' 로 줄을 나눈 항목은 목록으로, 그런 프로그램은 넓은 카드로
+    const toLines = (t) => {
+      const ls = String(t || '').split('\n').filter(Boolean);
+      return ls.map((l) => ({ text: l.replace(/^·\s*/, ''), dot: ls.length > 1 ? 'block' : 'none' }));
+    };
+    const docPrograms = ((doc && doc.programs) || []).map((p) => {
+      const targetLines = toLines(p.target), goalLines = toLines(p.goal);
+      const wide = targetLines.length > 1 || goalLines.length > 1;
+      return { name: p.name, targetLines, goalLines, span: wide ? '1 / -1' : 'auto', cols: wide ? '1fr 1fr' : '1fr' };
+    });
 
     // ── 히어로 배경 사진 (관리자 슬롯 'hero-space') ──
     const heroSlot = this.state.slots['hero-space'];
@@ -1370,7 +1398,6 @@ class Component extends DCLogic {
       showComing: isSub && !anyReady,
       // 서브페이지 헤더 · 좌측메뉴
       pageTitle: curSub ? curSub.label : (curSec ? curSec.label : ''),
-      pageDesc: curSec ? curSec.desc : '',
       crumb: '홈 > ' + (curSec ? curSec.label : '') + (curSub ? ' > ' + curSub.label : ''),
       hasLnb: lnbItems.length > 0,
       lnbItems,
@@ -1422,7 +1449,9 @@ class Component extends DCLogic {
       docTests: (doc ? (doc.tests || []) : []).map((t, i) => ({ ...t, span: docTestN % 3 && docTestN % 2 && i === docTestN - 1 ? '1 / -1' : 'auto' })),
       docCases: doc ? (doc.cases || []) : [],
       docAreas: doc ? (doc.areas || []) : [],
-      docPrograms: doc ? (doc.programs || []) : [],
+      docAreaCols: ((doc && doc.areas) || []).length === 3 ? 'repeat(3, 1fr)' : '1fr 1fr',
+      docProgramCols: docPrograms.length % 3 === 0 ? 'repeat(3, 1fr)' : '1fr 1fr',
+      docPrograms,
       docHasPrograms: !!(doc && doc.programs && doc.programs.length),
       docExtraTitle: doc ? (doc.extraTitle || '') : '', docExtra: doc ? (doc.extra || []) : [],
       docHasExtra: !!(doc && doc.extra && doc.extra.length),
