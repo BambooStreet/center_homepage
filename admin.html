@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>관리자 | 서울아동청소년상담센터</title>
 <meta name="robots" content="noindex">
+<!-- 외부 CDN 장애에 영향받지 않도록 직접 호스팅 (support.js 는 React 가 이미 있으면 CDN 에서 받지 않는다) -->
+<script src="/vendor/react-18.3.1/react.production.min.js"></script>
+<script src="/vendor/react-18.3.1/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/vendor/pretendard-1.3.9/pretendard.css">
 <script src="./api-client.js"></script>
 <style>
 body{margin:0;background:#F0F4F8;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#22303E;-webkit-font-smoothing:antialiased}

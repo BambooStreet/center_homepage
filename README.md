@@ -1,7 +1,7 @@
 # 서울아동청소년상담센터 홈페이지
 
 서울아동청소년상담센터 홈페이지. 프론트엔드는 **빌드 과정이 없는 순수 정적 사이트**로,
-Design Canvas 런타임(`support.js`)이 브라우저에서 React를 CDN으로 불러와 각 HTML 안의
+Design Canvas 런타임(`support.js`)이 브라우저에서 React(`vendor/`에 직접 보관)로 각 HTML 안의
 `<x-dc>` 템플릿을 렌더링합니다. 여기에 **Vercel Serverless Functions(`/api`) 백엔드**를 더해
 관리자가 공지·자료·이미지·팝업을 직접 관리하고, 데이터는 **Neon(Postgres)** 과
 **Vercel Blob**(파일·이미지)에 저장됩니다.
@@ -19,8 +19,9 @@ Design Canvas 런타임(`support.js`)이 브라우저에서 React를 CDN으로 �
 ├── seo.js           # 페이지별 제목·설명 (탭 제목 + 검색·공유 미리보기)
 ├── og-image.png     # 카톡·인스타 공유 대표 이미지 (1200×630)
 ├── robots.txt       # 검색 로봇 안내 (사이트맵 주소)
-├── support.js       # Design Canvas 런타임 (React를 CDN에서 로드)
+├── support.js       # Design Canvas 런타임 (React가 없으면 CDN에서 로드 — 평소에는 vendor/ 것을 씀)
 ├── image-slot.js    # 이미지 슬롯 컴포넌트 (배포 시 /api/image-slots 를 읽음)
+├── vendor/          # 외부 라이브러리 사본: React 18.3.1, Pretendard 1.3.9 (외부 CDN 장애 대비, 수정하지 않음)
 ├── api/             # 서버리스 함수 (Neon + Blob)
 │   ├── _lib.js          # 공용: Neon 클라이언트, 세션 쿠키(HMAC), 인증 가드
 │   ├── login.js / logout.js / me.js   # 관리자 인증

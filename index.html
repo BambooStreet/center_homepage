@@ -19,12 +19,15 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <!-- SEO:END -->
+<!-- 외부 CDN 장애에 영향받지 않도록 직접 호스팅 (support.js 는 React 가 이미 있으면 CDN 에서 받지 않는다) -->
+<script src="/vendor/react-18.3.1/react.production.min.js"></script>
+<script src="/vendor/react-18.3.1/react-dom.production.min.js"></script>
 <script src="/support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="/vendor/pretendard-1.3.9/pretendard.css">
 <script src="/image-slot.js"></script>
 <script src="/menu.js"></script>
 <script src="/site-content.js"></script>
@@ -40,8 +43,12 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 [data-navitem]{position:relative}
 [data-dropdown]{display:none;position:absolute;top:100%;left:0;min-width:200px;background:#FFFFFF;border:1px solid #DCE6EF;border-top:0;border-radius:0 0 14px 14px;box-shadow:0 14px 30px rgba(23,56,94,0.13);padding:8px 0;z-index:70}
 [data-navitem]:hover [data-dropdown]{display:block}
-/* ── 서브페이지 좌측메뉴(LNB) ── */
-[data-lnb]{position:sticky;top:100px}
+/* ── 서브페이지 하위메뉴(LNB) : 가로 탭 ── */
+[data-lnbbar]{position:sticky;top:76px;z-index:40;background:#FFFFFF;border-bottom:1px solid #DCE6EF}
+[data-lnb]{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;gap:30px}
+[data-lnb] > div{padding:17px 0 14px;border-bottom:3px solid transparent;font-size:15px;font-weight:500;color:#5A6B7C;white-space:nowrap;cursor:pointer}
+[data-lnb] > div:hover{color:#2168B4}
+[data-lnb] > [data-on="1"]{border-bottom-color:#2168B4;font-weight:700;color:#2168B4}
 /* ── 메인 섹션 제목 (공통) : 작은 영문 + 가운데 제목, 링크는 오른쪽 아래 ── */
 [data-sechead]{position:relative;text-align:center;margin-bottom:40px}
 [data-sechead] h2{margin:0;font-size:30px;font-weight:800;color:#17385E;letter-spacing:-0.4px}
@@ -118,11 +125,10 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   /* 드롭다운 → 아코디언(항상 펼침) */
   [data-dropdown]{display:block !important;position:static !important;border:0 !important;box-shadow:none !important;padding:0 0 10px 14px !important;min-width:0 !important}
   [data-dropdown] > div{padding:9px 8px !important}
-  /* LNB → 가로 스크롤 칩 */
-  [data-lnb]{position:static !important;display:flex !important;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:24px;-webkit-overflow-scrolling:touch}
-  [data-lnb] > div{white-space:nowrap;flex:none;margin-bottom:0 !important}
-  [data-lnbtitle]{display:none !important}
-  [data-sub]{gap:0 !important}
+  /* LNB → 옆으로 밀어서 보는 탭 */
+  [data-lnb]{gap:22px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  [data-lnb]::-webkit-scrollbar{display:none}
+  [data-lnb] > div{flex:none;padding:14px 0 11px}
   /* 2열 표는 모바일에서 세로 스택 → 머리글 행은 숨기고 각 칸에 여백만 준다 */
   [data-thead]{display:none !important}
   [style*="230px 1fr 1fr"]{grid-template-columns:1fr !important}
@@ -348,7 +354,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 </main>
 </sc-if>
 
-<!-- ══════════ 서브페이지 공통 셸 : 헤더(breadcrumb) + 좌측 하위메뉴(LNB) + 본문 ══════════ -->
+<!-- ══════════ 서브페이지 공통 셸 : 헤더(breadcrumb) + 가로 하위메뉴(LNB) + 본문 ══════════ -->
 <sc-if value="{{ isSub }}" hint-placeholder-val="{{ false }}">
 <main>
   <div style="background:#17385E;padding:72px 0">
@@ -358,17 +364,17 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       <p style="margin:12px 0 0;font-size:15.5px;color:#C4D4E6">{{ pageDesc }}</p>
     </div>
   </div>
-  <div data-sub style="max-width:1200px;margin:0 auto;padding:56px 24px 104px;display:grid;grid-template-columns:{{ subCols }};gap:52px;align-items:start">
-
-    <!-- 좌측 하위메뉴 (하위 메뉴가 있는 섹션에서만) -->
-    <sc-if value="{{ hasLnb }}" hint-placeholder-val="{{ true }}">
-    <aside data-lnb>
-      <div data-lnbtitle style="font-size:18px;font-weight:800;color:#17385E;padding-bottom:14px;border-bottom:2px solid #17385E;margin-bottom:10px">{{ secTitle }}</div>
+  <!-- 하위메뉴 : 제목 아래 가로 한 줄, 스크롤해도 헤더 밑에 붙어 있음 (하위 메뉴가 있는 섹션에서만) -->
+  <sc-if value="{{ hasLnb }}" hint-placeholder-val="{{ true }}">
+  <div data-lnbbar>
+    <nav data-lnb aria-label="하위 메뉴">
       <sc-for list="{{ lnbItems }}" as="ln" hint-placeholder-count="7">
-        <div onClick="{{ ln.onClick }}" style="padding:12px 14px;margin-bottom:4px;border-radius:10px;border:1px solid {{ ln.border }};background:{{ ln.bg }};font-size:14.5px;font-weight:{{ ln.weight }};color:{{ ln.color }};cursor:pointer" style-hover="color:#2168B4">{{ ln.label }}</div>
+        <div data-on="{{ ln.on }}" onClick="{{ ln.onClick }}">{{ ln.label }}</div>
       </sc-for>
-    </aside>
-    </sc-if>
+    </nav>
+  </div>
+  </sc-if>
+  <div data-sub style="max-width:1200px;margin:0 auto;padding:56px 24px 104px">
 
     <!-- 본문 -->
     <div style="min-width:0">
@@ -1141,7 +1147,15 @@ class Component extends DCLogic {
     var post = r.id ? (this.state.remotePosts || []).filter((p) => String(p.id) === r.id)[0] : null;
     document.title = window.SCYC_SEO.metaFor(r, post).title;
   }
-  componentDidUpdate() { this.syncTitle(); }
+  // 모바일: 현재 하위메뉴가 화면 밖에 있으면 보이는 위치로 옆으로 민다
+  syncLnb() {
+    const nav = document.querySelector('[data-lnb]'), on = nav && nav.querySelector('[data-on="1"]');
+    const key = on ? on.textContent : '';
+    if (key === this._lnbKey) return;
+    this._lnbKey = key;
+    if (on) nav.scrollLeft = on.offsetLeft - (nav.clientWidth - on.offsetWidth) / 2;
+  }
+  componentDidUpdate() { this.syncTitle(); this.syncLnb(); }
   componentDidMount() {
     this.syncTitle();
     // 구 경로(/rooms 등)·잘못된 하위 경로로 들어온 경우 정식 주소로 조용히 교체
@@ -1190,17 +1204,10 @@ class Component extends DCLogic {
         }))
       };
     });
-    // ── 서브페이지 좌측메뉴(LNB) ──
-    const lnbItems = (curSec ? curSec.children : []).map((c) => {
-      const on = c.key === r.sub;
-      return {
-        label: c.label, onClick: go(curSec.key, c.key),
-        weight: on ? 800 : 600,
-        color: on ? '#FFFFFF' : '#44546A',
-        bg: on ? '#2168B4' : '#FFFFFF',
-        border: on ? '#2168B4' : '#E3EAF1'
-      };
-    });
+    // ── 서브페이지 하위메뉴(LNB) ──
+    const lnbItems = (curSec ? curSec.children : []).map((c) => ({
+      label: c.label, onClick: go(curSec.key, c.key), on: c.key === r.sub ? '1' : '0'
+    }));
 
     const pill = (labels, cur, set) => labels.map((label, i) => ({
       label, onClick: () => this.setState(set(i)),
@@ -1359,12 +1366,10 @@ class Component extends DCLogic {
       ...ready,
       showComing: isSub && !anyReady,
       // 서브페이지 헤더 · 좌측메뉴
-      secTitle: curSec ? curSec.label : '',
       pageTitle: curSub ? curSub.label : (curSec ? curSec.label : ''),
       pageDesc: curSec ? curSec.desc : '',
       crumb: '홈 > ' + (curSec ? curSec.label : '') + (curSub ? ' > ' + curSub.label : ''),
       hasLnb: lnbItems.length > 0,
-      subCols: lnbItems.length > 0 ? '250px 1fr' : '1fr',
       lnbItems,
       values: C.values, missions: C.missions,
       history: (C.history || []).map((h) => ({ ...h, items: h.items.map((it) => ({ ...it, mm: it.mm ? it.mm + '\u00a0\u00a0' : '' })) })),
