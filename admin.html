@@ -15,6 +15,7 @@
 <helmet>
 <link rel="stylesheet" href="/vendor/pretendard-1.3.9/pretendard.css">
 <script src="./api-client.js"></script>
+<script src="./popup.js"></script>
 <style>
 body{margin:0;background:#F0F4F8;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#22303E;-webkit-font-smoothing:antialiased}
 a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:underline}
@@ -152,55 +153,96 @@ input,textarea,select{font-family:inherit}
       </div>
     </sc-if>
 
-    <!-- 팝업·배너 관리 -->
+    <!-- 팝업·배너 관리 : 왼쪽 미리보기 / 오른쪽 수정.  목록에서 고른 팝업이 양쪽에 함께 열린다 -->
     <sc-if value="{{ sec2 }}" hint-placeholder-val="{{ false }}">
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:22px">
-        <sc-for list="{{ banners }}" as="bn" hint-placeholder-count="2">
-          <div style="background:#FFFFFF;border-radius:16px;border:1px solid #E2E9F1;padding:26px 28px">
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+      <div style="display:grid;grid-template-columns:386px minmax(0,1fr);gap:22px;align-items:start">
+        <!-- 미리보기 -->
+        <section data-bnpreview style="position:sticky;top:20px;background:#FFFFFF;border:1px solid #E2E9F1;border-radius:16px;overflow:hidden">
+          <div style="padding:22px 26px 18px">
+            <h2 style="margin:0 0 5px;font-size:20px;font-weight:800;color:#17385E">미리보기</h2>
+            <div style="font-size:13.5px;color:#5A6B7C">홈페이지에 이 모양 그대로 나옵니다.</div>
+          </div>
+          <div style="background:#7C8B9B;padding:28px 26px;display:flex;justify-content:center">
+              <!-- 팝업 모양 : index.html 의 '팝업 창'과 같게 유지한다 -->
+              <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:20px;box-shadow:0 10px 26px rgba(23,56,94,0.14);overflow:hidden;word-break:keep-all;overflow-wrap:anywhere;width:330px;max-width:100%;box-sizing:border-box">
+                <div style="height:6px;background:{{ bnPreview.color }}"></div>
+                <div style="padding:22px 24px">
+                  <span style="display:inline-block;font-size:12.5px;font-weight:700;color:{{ bnPreview.color }};background:{{ bnPreview.tint }};padding:5px 12px;border-radius:14px">{{ bnPreview.badge }}</span>
+                  <div style="margin-top:12px;font-size:20px;font-weight:800;line-height:1.42;letter-spacing:-0.4px;color:#17385E;text-wrap:pretty">{{ bnPreview.title }}</div>
+                  <div style="max-height:300px;overflow:auto;margin-top:16px">
+                    <sc-if value="{{ bnPreview.hasRows }}" hint-placeholder-val="{{ true }}">
+                      <div style="border-top:1px solid #DCE6EF">
+                        <sc-for list="{{ bnPreview.rows }}" as="pr" hint-placeholder-count="3">
+                          <div style="display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #EDF2F7;font-size:14.5px;line-height:1.6">
+                            <div style="flex:none;min-width:34px;font-weight:800;color:{{ bnPreview.color }}">{{ pr.label }}</div>
+                            <div style="flex:1;min-width:0;color:#22303E;white-space:pre-line">{{ pr.text }}</div>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </sc-if>
+                    <sc-if value="{{ bnPreview.hasNote }}" hint-placeholder-val="{{ true }}">
+                      <div style="padding-top:{{ bnPreview.notePad }};font-size:14px;line-height:1.7;color:#4A5B6C;white-space:pre-line;text-wrap:pretty">{{ bnPreview.note }}</div>
+                    </sc-if>
+                  </div>
+                  <div style="margin-top:18px;background:{{ bnPreview.color }};color:#FFFFFF;text-align:center;font-size:15px;font-weight:700;padding:13px;border-radius:12px">{{ bnPreview.cta }}</div>
+                </div>
+              </div>
+          </div>
+          <div style="padding:15px 26px;font-size:13.5px;font-weight:700;color:{{ bnStateFg }}">{{ bnStateText }}</div>
+        </section>
+
+        <!-- 수정 -->
+        <section data-bnform style="background:#FFFFFF;border:1px solid #E2E9F1;border-radius:16px;padding:22px 28px 28px">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:16px">
+            <div>
+              <h2 style="margin:0 0 5px;font-size:20px;font-weight:800;color:#17385E">팝업/배너 수정</h2>
+              <div style="font-size:13.5px;color:#5A6B7C">고칠 팝업을 누르세요. 켜 둔 것 중 3개까지 홈페이지에 나옵니다.</div>
+            </div>
+            <div onClick="{{ newBanner }}" role="button" style="flex:none;border:1.5px solid #2168B4;color:#2168B4;background:#FFFFFF;font-size:14px;font-weight:800;padding:10px 16px;border-radius:10px;cursor:pointer" style-hover="background:#EAF3FB">+ 새로 만들기</div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <sc-for list="{{ banners }}" as="bn" hint-placeholder-count="2">
+              <div data-bnrow style="display:flex;align-items:center;gap:14px;border:1.5px solid {{ bn.border }};background:{{ bn.bg }};border-radius:12px;padding-right:16px">
+                <div onClick="{{ bn.onEdit }}" role="button" style="flex:1;min-width:0;padding:13px 0 13px 16px;cursor:pointer">
+                  <div style="font-size:15px;font-weight:700;color:#17385E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ bn.title }}</div>
+                  <div style="margin-top:3px;font-size:12.5px;font-weight:600;color:{{ bn.stateFg }}">{{ bn.stateText }}</div>
+                </div>
+                <div onClick="{{ bn.onToggle }}" role="switch" aria-checked="{{ bn.on }}" title="켜기/끄기" style="flex:none;width:48px;height:27px;border-radius:14px;background:{{ bn.toggleBg }};position:relative;cursor:pointer;transition:background .2s">
+                  <div style="position:absolute;top:3px;left:{{ bn.knobLeft }};width:21px;height:21px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,0.25);transition:left .2s"></div>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="margin-top:24px;padding-top:22px;border-top:1px solid #E2E9F1">
+            <h3 style="margin:0 0 18px;font-size:16.5px;font-weight:800;color:#17385E">{{ bnFormTitle }}</h3>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:#22303E;margin-bottom:7px">제목</label>
+            <input data-bn="title" type="text" value="{{ bnTitle }}" onChange="{{ onBnTitle }}" placeholder="예: 겨울방학 프로그램 모집" style="width:100%;box-sizing:border-box;border:1px solid #C9D6E3;border-radius:10px;padding:12px 14px;font-size:14.5px;font-family:inherit;outline:none;margin-bottom:16px" style-focus="border-color:#2168B4">
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:16px">
               <div>
-                <div style="font-size:12px;font-weight:800;color:#7A8CA0;letter-spacing:1px;margin-bottom:4px">{{ bn.kind }}</div>
-                <div style="font-size:16.5px;font-weight:800;color:#17385E">{{ bn.title }}</div>
+                <label style="display:block;font-size:13.5px;font-weight:700;color:#22303E;margin-bottom:7px">제목 위 작은 글자</label>
+                <input data-bn="badge" type="text" value="{{ bnBadge }}" onChange="{{ onBnBadge }}" placeholder="예: 모집 안내" style="width:100%;box-sizing:border-box;border:1px solid #C9D6E3;border-radius:10px;padding:12px 14px;font-size:14.5px;font-family:inherit;outline:none" style-focus="border-color:#2168B4">
               </div>
-              <div onClick="{{ bn.onToggle }}" style="width:48px;height:27px;border-radius:14px;background:{{ bn.toggleBg }};position:relative;cursor:pointer;transition:background .2s">
-                <div style="position:absolute;top:3px;left:{{ bn.knobLeft }};width:21px;height:21px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 4px rgba(0,0,0,0.25);transition:left .2s"></div>
+              <div>
+                <label style="display:block;font-size:13.5px;font-weight:700;color:#22303E;margin-bottom:7px">게시 기간 <span style="font-weight:500;color:#5A6B7C">(메모, 팝업에는 안 나옴)</span></label>
+                <input data-bn="period" type="text" value="{{ bnPeriod }}" onChange="{{ onBnPeriod }}" placeholder="예: 01.04 – 01.29" style="width:100%;box-sizing:border-box;border:1px solid #C9D6E3;border-radius:10px;padding:12px 14px;font-size:14.5px;font-family:inherit;outline:none" style-focus="border-color:#2168B4">
               </div>
             </div>
-            <div style="background:{{ bn.previewBg }};border-radius:12px;padding:18px 20px;color:#FFFFFF;margin-bottom:14px">
-              <div style="font-size:11px;font-weight:800;letter-spacing:1.5px;opacity:0.85;margin-bottom:5px">{{ bn.badge }}</div>
-              <div style="font-size:14.5px;font-weight:800;line-height:1.45">{{ bn.text }}</div>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center">
-              <span style="font-size:12.5px;color:#9AAABB">게시 기간 · {{ bn.period }}</span>
-              <span style="display:flex;gap:14px;flex:none">
-                <span onClick="{{ bn.onEdit }}" style="font-size:12.5px;font-weight:700;color:#2168B4;cursor:pointer" style-hover="text-decoration:underline">수정</span>
-                <span onClick="{{ bn.onDelete }}" style="font-size:12.5px;font-weight:700;color:#C94F44;cursor:pointer" style-hover="text-decoration:underline">삭제</span>
-              </span>
+            <label style="display:block;font-size:13.5px;font-weight:700;color:#22303E;margin-bottom:7px">내용 <span style="font-weight:500;color:#5A6B7C">(「* 대상 - 내용」처럼 쓰면 표로 정리됩니다)</span></label>
+            <textarea data-bn="body" value="{{ bnBody }}" onChange="{{ onBnBody }}" placeholder="* 대상 - 초등학생&#10;* 일시 - 1월 4일 (월)&#10;* 장소 - 서울아동청소년상담센터&#10;&#10;자세한 내용은 문의해 주세요." rows="8" style="width:100%;box-sizing:border-box;border:1px solid #C9D6E3;border-radius:10px;padding:12px 14px;font-size:14.5px;font-family:inherit;outline:none;line-height:1.6;margin-bottom:16px;resize:vertical" style-focus="border-color:#2168B4"></textarea>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div onClick="{{ saveBanner }}" role="button" style="background:#2168B4;color:#FFFFFF;font-size:15px;font-weight:800;padding:13px 30px;border-radius:10px;cursor:pointer" style-hover="background:#17385E">{{ bnSaveLabel }}</div>
+              <sc-if value="{{ bnDirty }}" hint-placeholder-val="{{ false }}">
+                <div onClick="{{ cancelBanner }}" role="button" style="color:#5A6B7C;font-size:14px;font-weight:700;padding:13px 14px;cursor:pointer" style-hover="color:#17385E">되돌리기</div>
+                <span style="font-size:13px;font-weight:600;color:#A06A12">아직 저장하지 않았습니다</span>
+              </sc-if>
+              <sc-if value="{{ bnEditing }}" hint-placeholder-val="{{ false }}">
+                <div onClick="{{ deleteCurBanner }}" role="button" style="margin-left:auto;color:#C94F44;font-size:14px;font-weight:700;padding:13px 6px;cursor:pointer" style-hover="text-decoration:underline">삭제</div>
+              </sc-if>
             </div>
           </div>
-        </sc-for>
-      </div>
-
-      <!-- 새로 만들기 / 수정 폼 -->
-      <div data-bnform style="margin-top:22px;background:#FFFFFF;border:1px solid #E2E9F1;border-radius:16px;padding:26px 28px">
-        <h2 style="margin:0 0 16px;font-size:16.5px;font-weight:800;color:#17385E">{{ bnFormTitle }}</h2>
-        <div style="margin:-8px 0 16px;font-size:12.5px;line-height:1.6;color:#7A8CA0">켜 둔 팝업은 메인 첫 화면 왼쪽에 최대 3개까지 나란히 나옵니다. 「주요공지」 글이 있으면 그 글이 먼저 자리를 차지합니다.</div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
-          <select value="{{ bnKind }}" onChange="{{ onBnKind }}" style="border:1px solid #C9D6E3;border-radius:10px;padding:11px 13px;font-size:14px;background:#FFFFFF;outline:none">
-            <option>메인 팝업</option><option>띠 배너</option>
-          </select>
-          <input type="text" value="{{ bnTitle }}" onChange="{{ onBnTitle }}" placeholder="제목 (관리용 + 팝업 제목)" style="box-sizing:border-box;border:1px solid #C9D6E3;border-radius:10px;padding:11px 13px;font-size:14px;outline:none" style-focus="border-color:#2168B4">
-          <input type="text" value="{{ bnBadge }}" onChange="{{ onBnBadge }}" placeholder="뱃지 (예: 모집 안내)" style="box-sizing:border-box;border:1px solid #C9D6E3;border-radius:10px;padding:11px 13px;font-size:14px;outline:none" style-focus="border-color:#2168B4">
-          <input type="text" value="{{ bnPeriod }}" onChange="{{ onBnPeriod }}" placeholder="게시 기간 (예: 07.01 – 07.26)" style="box-sizing:border-box;border:1px solid #C9D6E3;border-radius:10px;padding:11px 13px;font-size:14px;outline:none" style-focus="border-color:#2168B4">
-        </div>
-        <textarea value="{{ bnBody }}" onChange="{{ onBnBody }}" placeholder="본문 문구" rows="2" style="width:100%;box-sizing:border-box;border:1px solid #C9D6E3;border-radius:10px;padding:11px 13px;font-size:14px;margin-bottom:12px;outline:none;resize:vertical"></textarea>
-        <div style="display:flex;align-items:center;gap:14px">
-          <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:#22303E;cursor:pointer"><input type="checkbox" checked="{{ bnEnabled }}" onChange="{{ onBnEnabled }}">바로 게시(활성화)</label>
-          <div onClick="{{ saveBanner }}" style="background:#2FA490;color:#FFFFFF;font-size:14px;font-weight:800;padding:11px 24px;border-radius:10px;cursor:pointer" style-hover="background:#268A79">{{ bnSaveLabel }}</div>
-          <sc-if value="{{ bnEditing }}" hint-placeholder-val="{{ false }}">
-            <div onClick="{{ cancelBanner }}" style="color:#7A8CA0;font-size:14px;font-weight:700;padding:11px 16px;cursor:pointer">취소</div>
-          </sc-if>
-        </div>
+        </section>
       </div>
     </sc-if>
 
@@ -396,7 +438,7 @@ class Component extends DCLogic {
     // 글 폼
     postFormOpen: false, npId: null, npTitle: '', npBody: '', npStatus: '게시중',
     // 배너 폼
-    bnEditId: null, bnKind: '메인 팝업', bnTitle: '', bnBadge: '', bnBody: '', bnPeriod: '', bnEnabled: true,
+    bnEditId: null, bnTitle: '', bnBadge: '', bnBody: '', bnPeriod: '',
     // 업로드 폼
     upCategory: '센터 자료', upTitle: '', upFile: null, uploading: false,
     // 자주 묻는 질문
@@ -454,31 +496,46 @@ class Component extends DCLogic {
     this.api('DELETE', '/api/posts?id=' + id).then(() => { this.flash('삭제되었습니다.', 'ok'); this.refresh(); }).catch((e) => this.flash(e.message, 'err'));
   }
 
-  // ── 배너 ──
+  // ── 팝업·배너 ── 고른 팝업(bnEditId)이 미리보기와 입력란에 함께 열린다.  null 이면 새로 만들기.
+  bannerForm(b) {
+    return { bnEditId: b ? b.id : null, bnTitle: (b && b.title) || '', bnBadge: (b && b.badge) || '', bnBody: (b && b.body_text) || '', bnPeriod: (b && b.period) || '' };
+  }
+  curBanner() { return this.state.banners.find((b) => b.id === this.state.bnEditId) || null; }
+  bannerDirty() {
+    const s = this.state, f = this.bannerForm(this.curBanner());
+    return ['bnTitle', 'bnBadge', 'bnBody', 'bnPeriod'].some((k) => s[k] !== f[k]);
+  }
+  selectBanner(b) {
+    if ((b ? b.id : null) === this.state.bnEditId && b) return;
+    if (this.bannerDirty() && !window.confirm('저장하지 않은 내용이 있습니다. 저장하지 않고 넘어갈까요?')) return;
+    this.setState(this.bannerForm(b));
+  }
+  // 팝업 관리에 들어오면 첫 팝업을 열어 둔다
+  openFirstBanner() {
+    if (!this.state.bnEditId && !this.bannerDirty()) this.setState(this.bannerForm(this.state.banners.find((b) => b.enabled) || this.state.banners[0]));
+  }
+  reloadBanners() { return this.api('GET', '/api/banners').then((d) => this.setState({ banners: d || [] })); }
   saveBanner() {
     const s = this.state;
-    if (!s.bnTitle.trim()) { this.flash('배너 제목을 입력해 주세요.', 'err'); return; }
-    const previewBg = s.bnKind === '띠 배너' ? 'linear-gradient(120deg,#2FA490,#57C9B6)' : 'linear-gradient(120deg,#2168B4,#3FB9A5)';
-    const payload = { kind: s.bnKind, title: s.bnTitle, badge: s.bnBadge, body_text: s.bnBody, period: s.bnPeriod, preview_bg: previewBg, enabled: s.bnEnabled };
-    const req = s.bnEditId
-      ? this.api('PATCH', '/api/banners?id=' + s.bnEditId, payload)
-      : this.api('POST', '/api/banners', payload);
-    req.then(() => { this.cancelBanner(); this.flash(s.bnEditId ? '수정되었습니다.' : '배너가 추가되었습니다.', 'ok'); this.refresh(); })
+    if (!s.bnTitle.trim()) { this.flash('제목을 입력해 주세요.', 'err'); return; }
+    const payload = { title: s.bnTitle, badge: s.bnBadge, body_text: s.bnBody, period: s.bnPeriod };
+    const editing = s.bnEditId;
+    const req = editing
+      ? this.api('PATCH', '/api/banners?id=' + editing, payload)
+      : this.api('POST', '/api/banners', { ...payload, kind: '메인 팝업', enabled: true });
+    req.then((row) => this.reloadBanners().then(() => { this.setState(this.bannerForm(row)); this.flash(editing ? '수정되었습니다.' : '팝업을 만들어 켜 두었습니다.', 'ok'); }))
       .catch((e) => this.flash(e.message, 'err'));
   }
-  editBanner(b) {
-    this.setState({ bnEditId: b.id, bnKind: b.kind, bnTitle: b.title || '', bnBadge: b.badge || '', bnBody: b.body_text || '', bnPeriod: b.period || '', bnEnabled: !!b.enabled });
-    const f = document.querySelector('[data-bnform]');
-    if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
-  cancelBanner() { this.setState({ bnEditId: null, bnKind: '메인 팝업', bnTitle: '', bnBadge: '', bnBody: '', bnPeriod: '', bnEnabled: true }); }
   toggleBanner(b) {
     this.api('PATCH', '/api/banners?id=' + b.id, { enabled: !b.enabled })
-      .then(() => this.refresh()).catch((e) => this.flash(e.message, 'err'));
+      .then(() => this.reloadBanners()).catch((e) => this.flash(e.message, 'err'));
   }
-  deleteBanner(id) {
-    if (!window.confirm('이 배너를 삭제할까요?')) return;
-    this.api('DELETE', '/api/banners?id=' + id).then(() => { if (this.state.bnEditId === id) this.cancelBanner(); this.flash('삭제되었습니다.', 'ok'); this.refresh(); }).catch((e) => this.flash(e.message, 'err'));
+  deleteBanner(b) {
+    if (!b || !window.confirm('「' + (b.title || '제목 없음') + '」 팝업을 삭제할까요? 되돌릴 수 없습니다.')) return;
+    this.api('DELETE', '/api/banners?id=' + b.id)
+      .then(() => this.reloadBanners())
+      .then(() => { this.setState(this.bannerForm(this.state.banners[0])); this.flash('삭제되었습니다.', 'ok'); })
+      .catch((e) => this.flash(e.message, 'err'));
   }
 
   // ── 자료실 ── (파일 업로드는 window.scycApi.upload 사용)
@@ -567,7 +624,7 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state;
-    const goSec = (i) => () => this.setState({ section: i, msg: '' });
+    const goSec = (i) => () => { this.setState({ section: i, msg: '' }); if (i === 2) this.openFirstBanner(); };
     const menuDefs = [['홈', '대시보드'], ['공', '공지·게시판 관리'], ['팝', '팝업·배너 관리'], ['자', '자료실 관리'], ['이', '이미지 관리'], ['질', '자주 묻는 질문'], ['S', 'SNS 관리'], ['?', '도움말 · 사용법']];
 
     const st = {
@@ -586,12 +643,25 @@ class Component extends DCLogic {
         onEdit: () => this.editPost(p), onDelete: () => this.deletePost(p.id) };
     });
 
-    const banners = s.banners.map((b) => ({
-      kind: b.kind, title: b.title || '(제목 없음)', badge: b.badge || '안내', text: b.body_text || '',
-      period: b.period || '상시', previewBg: b.preview_bg || 'linear-gradient(120deg,#2168B4,#3FB9A5)',
-      toggleBg: b.enabled ? '#3FB9A5' : '#C9D6E3', knobLeft: b.enabled ? '24px' : '3px',
-      onToggle: () => this.toggleBanner(b), onEdit: () => this.editBanner(b), onDelete: () => this.deleteBanner(b.id)
-    }));
+    // 홈페이지와 같은 순서로 자리를 매긴다: '주요공지' 글 먼저, 그다음 켜 둔 팝업(최근 순) — popup.js
+    const PU = window.SCYC_POPUP;
+    const pinnedCount = s.posts.filter((p) => p.status === '주요공지' && p.board !== FAQ_BOARD).length;
+    let slot = pinnedCount;
+    const stateOf = (at) => at < 0 ? ['○ 꺼짐', '#5A6B7C'] : at < PU.MAX ? ['● 홈페이지에 나오는 중', '#1F7F6E'] : ['○ 켜져 있지만 ' + PU.MAX + '개가 넘어 나오지 않음', '#B3473D'];
+    let curAt = -1;
+    const banners = s.banners.map((b) => {
+      const at = b.enabled ? slot++ : -1, on = b.id === s.bnEditId, st = stateOf(at);
+      if (on) curAt = at;
+      return {
+        title: b.title || '(제목 없음)', stateText: st[0], stateFg: st[1], on: b.enabled ? 'true' : 'false',
+        border: on ? '#2168B4' : '#E2E9F1', bg: on ? '#F1F7FD' : '#FFFFFF',
+        toggleBg: b.enabled ? '#3FB9A5' : '#C9D6E3', knobLeft: b.enabled ? '24px' : '3px',
+        onToggle: () => this.toggleBanner(b), onEdit: () => this.selectBanner(b)
+      };
+    });
+    const bnState = s.bnEditId ? stateOf(curAt) : ['저장하면 홈페이지에 나옵니다', '#5A6B7C'];
+    const bnPreview = PU.dress(PU.fromBanner({ title: s.bnTitle || '제목이 들어갈 자리', badge: s.bnBadge, body_text: s.bnBody || '내용이 들어갈 자리' }),
+                               s.bnEditId ? (curAt >= 0 && curAt < PU.MAX ? curAt : 0) : Math.min(pinnedCount, PU.MAX - 1));
 
     const adminFiles = s.files.map((f) => {
       const t = (f.file_type || 'PDF').toUpperCase();
@@ -674,11 +744,12 @@ class Component extends DCLogic {
       { glyph: '팝', title: '팝업·배너 관리', fg: '#2FA490', bg: '#E6F6F3',
         where: '메인 화면 팝업',
         lines: [
-          '제목·뱃지·게시 기간·본문을 넣고 「추가」를 누릅니다.',
-          '문구를 고칠 때는 카드의 「수정」을 누르고, 아래 입력란에서 바꾼 뒤 「수정 저장」을 누릅니다.',
-          '카드의 스위치로 노출을 켜고 끕니다.',
-          '팝업은 메인 첫 화면 왼쪽에 최대 3개까지 나란히 나옵니다. 「주요공지」 글이 먼저 자리를 차지하고, 남는 자리에 여기서 켠 팝업이 최근 순으로 들어갑니다.',
-          '게시 기간은 안내 문구일 뿐 자동으로 꺼지지 않습니다. 끝나면 스위치를 꺼 주세요.'
+          '왼쪽은 미리보기, 오른쪽은 수정입니다. 목록에서 팝업을 누르면 양쪽에 함께 열립니다.',
+          '내용을 고치면 왼쪽 미리보기가 바로 바뀝니다. 「저장」을 눌러야 홈페이지에 나옵니다.',
+          '새 팝업은 「+ 새로 만들기」를 누르고 내용을 넣은 뒤 「만들기」를 누릅니다.',
+          '내용에 「* 대상 - 초등학생」처럼 쓰면 표로 정리됩니다. 나머지 글은 표 아래에 나옵니다.',
+          '목록의 스위치로 켜고 끕니다. 켜 둔 것 중 3개까지 나오고, 「주요공지」 글이 있으면 그 글이 먼저 자리를 차지합니다.',
+          '게시 기간은 메모일 뿐 자동으로 꺼지지 않습니다. 끝나면 스위치를 꺼 주세요.'
         ] },
       { glyph: '질', title: '자주 묻는 질문', fg: '#7A5FB8', bg: '#F0EBFA',
         where: '현재 홈페이지 메뉴에서 빠져 있어 등록해도 보이지 않습니다',
@@ -757,16 +828,16 @@ class Component extends DCLogic {
       onNpStatus: (e) => this.setState({ npStatus: e.target.value }),
       openNewPost: () => this.openNewPost(), savePost: () => this.savePost(), cancelPost: () => this.cancelPost(),
 
-      banners,
-      bnFormTitle: s.bnEditId ? '팝업/배너 수정' : '새 팝업/배너 만들기', bnSaveLabel: s.bnEditId ? '수정 저장' : '추가',
-      bnEditing: !!s.bnEditId, cancelBanner: () => this.cancelBanner(),
-      bnKind: s.bnKind, bnTitle: s.bnTitle, bnBadge: s.bnBadge, bnBody: s.bnBody, bnPeriod: s.bnPeriod, bnEnabled: s.bnEnabled,
-      onBnKind: (e) => this.setState({ bnKind: e.target.value }),
+      banners, bnPreview, bnStateText: bnState[0], bnStateFg: bnState[1],
+      bnFormTitle: s.bnEditId ? '선택한 팝업 고치기' : '새 팝업 만들기', bnSaveLabel: s.bnEditId ? '저장' : '만들기',
+      bnEditing: !!s.bnEditId, bnDirty: this.bannerDirty(),
+      newBanner: () => this.selectBanner(null),
+      cancelBanner: () => this.setState(this.bannerForm(this.curBanner())), deleteCurBanner: () => this.deleteBanner(this.curBanner()),
+      bnTitle: s.bnTitle, bnBadge: s.bnBadge, bnBody: s.bnBody, bnPeriod: s.bnPeriod,
       onBnTitle: (e) => this.setState({ bnTitle: e.target.value }),
       onBnBadge: (e) => this.setState({ bnBadge: e.target.value }),
       onBnBody: (e) => this.setState({ bnBody: e.target.value }),
       onBnPeriod: (e) => this.setState({ bnPeriod: e.target.value }),
-      onBnEnabled: (e) => this.setState({ bnEnabled: e.target.checked }),
       saveBanner: () => this.saveBanner(),
 
       upCategory: s.upCategory, upTitle: s.upTitle,
