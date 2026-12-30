@@ -42,6 +42,12 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 [data-navitem]:hover [data-dropdown]{display:block}
 /* ── 서브페이지 좌측메뉴(LNB) ── */
 [data-lnb]{position:sticky;top:100px}
+/* ── 메인 섹션 제목 (공통) : 작은 영문 + 가운데 제목, 링크는 오른쪽 아래 ── */
+[data-sechead]{position:relative;text-align:center;margin-bottom:40px}
+[data-sechead] h2{margin:0;font-size:30px;font-weight:800;color:#17385E;letter-spacing:-0.4px}
+[data-eyebrow]{font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:8px}
+[data-secmore]{position:absolute;right:0;bottom:4px;display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:700;color:#2168B4;cursor:pointer;white-space:nowrap}
+[data-secmore]:hover{color:#17385E}
 /* ── 전문가 소개 「경력 자세히 보기」 ── */
 [data-more] > summary{cursor:pointer;list-style:none;display:inline-block;font-size:13.5px;font-weight:700;color:#2168B4;border:1.5px solid #BFD6EC;padding:8px 18px;border-radius:20px}
 [data-more] > summary::-webkit-details-marker{display:none}
@@ -76,6 +82,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [style*="font-size: 26px"]{font-size:21px !important}
   /* 큰 세로 패딩 축소(가로 24 유지) */
   [style*="padding: 104px 24px"]{padding-top:56px !important;padding-bottom:56px !important}
+  [style*="padding: 104px 24px 0px"]{padding-bottom:0 !important}
   [style*="24px 104px"]{padding-bottom:56px !important}
   [style*="margin-top: 104px"]{margin-top:56px !important}
   [style*="padding: 100px 0px"]{padding-top:56px !important;padding-bottom:56px !important}
@@ -83,6 +90,9 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [style*="padding: 56px 24px 104px"]{padding-top:32px !important;padding-bottom:56px !important}
   [style*="padding: 38px 40px"]{padding:26px 22px !important}
   [style*="padding: 40px 44px"]{padding:28px 24px !important}
+  [data-sechead]{margin-bottom:26px}
+  [data-sechead] h2{font-size:23px}
+  [data-secmore]{position:static;justify-content:center;margin-top:10px;font-size:13.5px}
   [data-programs]{grid-template-columns:1fr !important}
   /* 메인 퀵링크 */
   [style*="padding: 24px 26px; border-right"]{padding:18px 14px !important;gap:12px !important}
@@ -209,9 +219,10 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 
   <!-- 공지사항 (메인) — 관리자 '공지사항' 게시판 최신 5건.  제목을 누르면 글로 이동 -->
   <section style="max-width:1200px;margin:0 auto;padding:104px 24px 0">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
-      <h2 style="margin:0;font-size:23px;font-weight:800;color:#17385E">공지사항</h2>
-      <span onClick="{{ goNotice }}" style="font-size:13.5px;font-weight:600;color:#7A8CA0;cursor:pointer" style-hover="color:#2168B4">더보기 +</span>
+    <div data-sechead>
+      <div data-eyebrow>NOTICE</div>
+      <h2>공지사항</h2>
+      <div data-secmore onClick="{{ goNotice }}">전체 보기 <span style="font-size:17px">→</span></div>
     </div>
     <div style="border-top:2px solid #17385E">
       <sc-for list="{{ notices }}" as="n" hint-placeholder-count="5">
@@ -233,13 +244,10 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
        메뉴가 바뀌면 이 영역도 자동으로 따라간다. -->
   <section style="background:#EAF3FB;margin-top:104px;padding:100px 0">
     <div style="max-width:1200px;margin:0 auto;padding:0 24px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:32px">
-        <div>
-          <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:8px">PROGRAMS</div>
-          <h2 style="margin:0;font-size:30px;font-weight:800;color:#17385E;letter-spacing:-0.4px">상담 및 프로그램</h2>
-          <p style="margin:10px 0 0;font-size:15px;color:#5A6B7C">아이의 특성과 필요에 맞춰 상담·치료 프로그램을 운영합니다.</p>
-        </div>
-        <div onClick="{{ goTherapy }}" style="font-size:14.5px;font-weight:700;color:#2168B4;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap" style-hover="color:#17385E">전체 보기 <span style="font-size:17px">→</span></div>
+      <div data-sechead>
+        <div data-eyebrow>PROGRAMS</div>
+        <h2>상담 및 프로그램</h2>
+        <div data-secmore onClick="{{ goTherapy }}">전체 보기 <span style="font-size:17px">→</span></div>
       </div>
       <div data-programs style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px">
         <sc-for list="{{ therapyCards }}" as="tc" hint-placeholder-count="8">
@@ -256,9 +264,9 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 
   <!-- 주요 사업 -->
   <section style="max-width:1200px;margin:0 auto;padding:104px 24px">
-    <div style="text-align:center;margin-bottom:40px">
-      <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:8px">OUR SERVICES</div>
-      <h2 style="margin:0;font-size:30px;font-weight:800;color:#17385E;letter-spacing:-0.4px">주요 사업</h2>
+    <div data-sechead>
+      <div data-eyebrow>OUR SERVICES</div>
+      <h2>주요 사업</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:28px">
       <sc-for list="{{ services }}" as="sv" hint-placeholder-count="3">
@@ -278,14 +286,12 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 
 
   <!-- 자주 묻는 질문 (메인) — 관리자 '자주 묻는 질문'에 등록된 내용 상위 5개 -->
-  <section style="background:#F5F8FB;padding:84px 0;margin-top:104px">
+  <section style="background:#F5F8FB;padding:100px 0">
     <div style="max-width:1200px;margin:0 auto;padding:0 24px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;gap:20px">
-        <div>
-          <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:8px">FAQ</div>
-          <h2 style="margin:0;font-size:26px;font-weight:800;color:#17385E;letter-spacing:-0.4px">자주 묻는 질문</h2>
-        </div>
-        <div onClick="{{ goFaq }}" style="font-size:14.5px;font-weight:700;color:#2168B4;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap" style-hover="color:#17385E">전체 보기 <span style="font-size:17px">→</span></div>
+      <div data-sechead>
+        <div data-eyebrow>FAQ</div>
+        <h2>자주 묻는 질문</h2>
+        <div data-secmore onClick="{{ goFaq }}">전체 보기 <span style="font-size:17px">→</span></div>
       </div>
       <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:18px;padding:8px 28px">
         <sc-for list="{{ faqHome }}" as="fh" hint-placeholder-count="5">
@@ -311,12 +317,10 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   <sc-if value="{{ hasSnsPosts }}" hint-placeholder-val="{{ false }}">
   <section style="background:#F5F8FB;padding:72px 0">
     <div style="max-width:1200px;margin:0 auto;padding:0 24px">
-      <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:26px;gap:20px">
-        <div>
-          <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:8px">SNS</div>
-          <h2 style="margin:0;font-size:26px;font-weight:800;color:#17385E">센터 소식, 더 가깝게</h2>
-        </div>
-        <div style="display:flex;gap:8px">
+      <div data-sechead>
+        <div data-eyebrow>SNS</div>
+        <h2>센터 소식, 더 가깝게</h2>
+        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px">
           <sc-for list="{{ snsAccounts }}" as="sa" hint-placeholder-count="3">
             <a href="{{ sa.url }}" target="_blank" rel="noopener noreferrer" style="display:flex;align-items:center;gap:7px;background:#FFFFFF;border:1px solid #DCE6EF;border-radius:20px;padding:9px 16px;font-size:13.5px;font-weight:700;color:{{ sa.fg }};text-decoration:none" style-hover="border-color:#3FB9A5">
               <span style="width:20px;height:20px;border-radius:6px;background:{{ sa.bg }};color:{{ sa.fg }};font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ sa.mark }}</span>{{ sa.label }}
