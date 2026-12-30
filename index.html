@@ -127,9 +127,11 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [data-thead]{display:none !important}
   [style*="230px 1fr 1fr"]{grid-template-columns:1fr !important}
   [style*="230px 1fr 1fr"] > div{border-left:0 !important}
-  [style*="220px 250px 1fr"]{grid-template-columns:1fr !important}
-  [style*="220px 250px 1fr"] > div{border-left:0 !important}
-  [style*="220px 250px 1fr"] > div + div{padding-top:0 !important}
+  [style*="205px 245px 1fr"]{grid-template-columns:1fr !important}
+  [style*="205px 245px 1fr"] > div{border-left:0 !important}
+  [style*="205px 245px 1fr"] > div + div{padding-top:0 !important}
+  [data-ipgroup]{grid-template-columns:1fr !important}
+  [data-ipcat]{justify-content:flex-start !important;padding:11px 22px !important}
   [style*="repeat(5, 1fr)"]{grid-template-columns:repeat(2,1fr) !important}
 }
 </style>
@@ -663,19 +665,24 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       <div>
         <p style="margin:0 0 26px;font-size:16.5px;line-height:1.85;color:#33414F;text-wrap:pretty">아이가 겪는 어려움은 한 가지 방법만으로 풀리지 않습니다. 집중 프로그램은 평가와 상담·치료, 부모 지원을 특화 영역별로 묶어 제공합니다.</p>
         <div style="border:1px solid #DCE6EF;border-radius:16px;overflow:hidden">
-          <div data-thead style="display:grid;grid-template-columns:220px 250px 1fr;background:#17385E;color:#FFFFFF;font-size:14px;font-weight:800">
-            <div style="padding:15px 22px">프로그램</div>
+          <div data-thead style="display:grid;grid-template-columns:130px 205px 245px 1fr;background:#17385E;color:#FFFFFF;font-size:14px;font-weight:800">
+            <div style="padding:15px 12px;text-align:center">구분</div>
+            <div style="padding:15px 22px;border-left:1px solid rgba(255,255,255,0.18)">프로그램</div>
             <div style="padding:15px 22px;border-left:1px solid rgba(255,255,255,0.18)">핵심 초점</div>
             <div style="padding:15px 22px;border-left:1px solid rgba(255,255,255,0.18)">주요 구성 요소</div>
           </div>
-          <sc-for list="{{ intensivePrograms }}" as="ipg" hint-placeholder-count="13">
-            <div style="display:grid;grid-template-columns:220px 250px 1fr;border-top:1px solid #EDF2F7;background:#FFFFFF" style-hover="background:#F8FBFD">
-              <div style="padding:16px 22px">
-                <div style="font-size:12px;font-weight:800;color:{{ ipg.fg }};margin-bottom:4px">{{ ipg.cat }}</div>
-                <div style="font-size:15.5px;font-weight:700;color:#17385E">{{ ipg.area }}</div>
+          <sc-for list="{{ intensiveGroups }}" as="ig" hint-placeholder-count="4">
+            <div data-ipgroup style="display:grid;grid-template-columns:130px 1fr;border-top:1px solid #DCE6EF">
+              <div data-ipcat style="display:flex;align-items:center;justify-content:center;padding:16px 12px;background:{{ ig.bg }};color:{{ ig.fg }};font-size:15.5px;font-weight:800;text-align:center">{{ ig.cat }}</div>
+              <div>
+                <sc-for list="{{ ig.rows }}" as="ipg" hint-placeholder-count="3">
+                  <div style="display:grid;grid-template-columns:205px 245px 1fr;border-top:{{ ipg.line }};background:#FFFFFF" style-hover="background:#F8FBFD">
+                    <div style="padding:16px 22px;font-size:15.5px;line-height:1.65;font-weight:700;color:#17385E">{{ ipg.area }}</div>
+                    <div style="padding:16px 22px;font-size:15px;line-height:1.7;font-weight:600;color:#33414F;border-left:1px solid #EDF2F7;text-wrap:pretty">{{ ipg.focus }}</div>
+                    <div style="padding:16px 22px;font-size:15px;line-height:1.7;color:#33414F;border-left:1px solid #EDF2F7;text-wrap:pretty">{{ ipg.items }}</div>
+                  </div>
+                </sc-for>
               </div>
-              <div style="padding:16px 22px;font-size:15px;line-height:1.7;font-weight:600;color:#33414F;border-left:1px solid #EDF2F7;text-wrap:pretty">{{ ipg.focus }}</div>
-              <div style="padding:16px 22px;font-size:15px;line-height:1.7;color:#33414F;border-left:1px solid #EDF2F7;text-wrap:pretty">{{ ipg.items }}</div>
             </div>
           </sc-for>
         </div>
@@ -1376,7 +1383,13 @@ class Component extends DCLogic {
       booksFeaturedTitle: books.featuredTitle || '', booksFeatured: books.featured || [], booksGroups: books.groups || [],
       icPhone: ic('phone', '#2FA490'), icChat: ic('chat', '#2168B4'), icPin: ic('pin', '#B07A2A'),
       goBooks: go('guide', 'books'), goProcess: go('guide', 'process'),
-      intensivePrograms: C.intensivePrograms || [],
+      // 같은 구분(cat)이 이어지는 프로그램을 한 묶음으로 → 왼쪽 구분 칸에 한 번만 표시
+      intensiveGroups: (C.intensivePrograms || []).reduce((gs, p) => {
+        let g = gs[gs.length - 1];
+        if (!g || g.cat !== p.cat) gs.push(g = { cat: p.cat, fg: p.fg, bg: p.fg + '14', rows: [] });
+        g.rows.push({ ...p, line: g.rows.length ? '1px solid #EDF2F7' : '0' });
+        return gs;
+      }, []),
       outreachPrograms: C.outreachPrograms || [],
       processDetail: C.processDetail || [], processNote: C.processNote || '',
       faqItems: C.faqItems || [], faqNote: C.faqNote || '',
