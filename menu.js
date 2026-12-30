@@ -11,11 +11,11 @@
   const sub = (key, label, ready) => ({ key, label, ready: !!ready });
 
   const menu = [
-    sec('about', '센터소개', '서울아동청소년센터가 걸어온 길과 지향하는 가치를 소개합니다.', [
-      sub('greeting', '센터장 인사말', true),
+    sec('about', '센터소개', '서울아동청소년상담센터가 걸어온 길과 지향하는 가치를 소개합니다.', [
       sub('intro', '센터 소개', true),
-      sub('values', '핵심가치', true),
+      sub('greeting', '인사말', true),
       sub('history', '연혁', true),
+      sub('values', '핵심가치', true),
       sub('people', '전문가 소개', true),
       sub('facility', '시설 안내', true),
       sub('directions', '오시는 길', true)
@@ -26,28 +26,31 @@
       sub('attention', '주의력 평가', true),
       sub('learning', '학습평가', true),
       sub('play', '놀이평가', true),
-      sub('language', '종합언어평가', true),
-      sub('career', '진로적성검사', true),
+      sub('language', '언어평가', true),
+      sub('career', '진로·적성평가', true),
       sub('temperament', '기질평가', true),
       sub('personality', '성격평가', true),
-      sub('family', '부모 및 가족평가')
+      sub('family', '부모 및 가족 평가', true),
+      sub('couple', '커플(연인·부부) 평가', true)
     ]),
     sec('therapy', '상담 및 프로그램', '아이의 특성과 필요에 맞춘 상담·치료 프로그램을 제공합니다.', [
       sub('play', '놀이치료', true),
       sub('cognitive', '인지학습치료', true),
       sub('language', '언어치료', true),
       sub('social', '사회성 그룹치료', true),
-      sub('teen', '청소년 상담', true),
+      sub('teen', '청소년 전문 프로그램', true),
       sub('family', '부모 및 가족상담', true),
-      sub('youth', '청년 상담', true)
+      sub('youth', '청년 상담', true),
+      sub('couple', '커플 상담', true)
     ]),
     sec('intensive', '집중 프로그램', '특화 영역별로 평가·상담·부모지원을 묶은 통합 프로그램입니다.', []),
     sec('outreach', '외부기관 교육·집단상담', '학교·복지기관 등과 연계한 집단 교육 및 집단 상담입니다.', []),
     sec('guide', '상담 안내 및 센터 소식', '상담 신청 방법과 센터의 새로운 소식을 안내합니다.', [
       sub('apply', '상담 신청', true),
       sub('process', '상담 절차', true),
-      sub('faq', '자주 묻는 질문', true),
       sub('notice', '공지사항', true),
+      sub('books', '책 소개', true),
+      sub('faq', '자주 묻는 질문', true),
       sub('archive', '자료실', true),
       sub('news', '센터 소식', true)
     ])
@@ -55,7 +58,7 @@
 
   // 개편 이전 1단 경로 → 새 경로.  기존 링크·북마크·검색엔진 색인이 깨지지 않도록 유지.
   const legacy = {
-    about: 'about/greeting',
+    about: 'about/intro',
     business: 'about/intro',
     rooms: 'about/facility',
     programs: 'intensive',

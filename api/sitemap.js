@@ -15,7 +15,7 @@ export default async function handler(req, res) {
 
   let maxAge = 3600;
   try {
-    const posts = await sql`select id, board, updated_at from posts where status='게시중' order by created_at desc limit 1000`;
+    const posts = await sql`select id, board, updated_at from posts where status in ('게시중','주요공지') order by created_at desc limit 1000`;
     for (const p of posts) {
       const base = seo.BOARD_PATH[p.board];
       if (base && !isSample(p)) urls.push({ path: `/${base}/${p.id}`, lastmod: new Date(p.updated_at).toISOString() });

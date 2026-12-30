@@ -1,5 +1,5 @@
 // /api/posts — 공지·행사·보도자료 글
-//   GET    ?board=공지사항        공개, 게시중만 (관리자는 ?all=1로 임시저장 포함)
+//   GET    ?board=공지사항        공개, 게시중·주요공지만, 주요공지 먼저 (관리자는 ?all=1로 임시저장 포함)
 //   POST   {board,title,body,status}   auth, 생성
 //   PATCH  ?id=  {title,body,status,board}  auth, 수정
 //   DELETE ?id=                    auth, 삭제
@@ -14,13 +14,13 @@ export default async function handler(req, res) {
     const all = req.query?.all === '1' && isAuthed(req);
     let rows;
     if (board && !all) {
-      rows = await sql`select * from posts where board=${board} and status='게시중' order by created_at desc`;
+      rows = await sql`select * from posts where board=${board} and status in ('게시중','주요공지') order by (status='주요공지') desc, created_at desc`;
     } else if (board && all) {
       rows = await sql`select * from posts where board=${board} order by created_at desc`;
     } else if (all) {
       rows = await sql`select * from posts order by created_at desc`;
     } else {
-      rows = await sql`select * from posts where status='게시중' order by created_at desc`;
+      rows = await sql`select * from posts where status in ('게시중','주요공지') order by (status='주요공지') desc, created_at desc`;
     }
     return json(res, 200, rows);
   }

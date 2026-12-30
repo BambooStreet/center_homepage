@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "서울아동청소년센터 홈페이지 — 정적 프론트 + Vercel Serverless(API)",
+  "description": "서울아동청소년상담센터 홈페이지 — 정적 프론트 + Vercel Serverless(API)",
   "scripts": {
     "dev": "node devserver.mjs",
     "dev:vercel": "vercel dev",

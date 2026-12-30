@@ -14,7 +14,7 @@ export default async function handler(req, res) {
   if (route.id) {
     maxAge = 60;       // 관리자가 고친 제목이 곧 반영되도록 짧게
     try {
-      [post = null] = await sql`select id, board, title, body, updated_at from posts where id=${route.id} and status='게시중'`;
+      [post = null] = await sql`select id, board, title, body, updated_at from posts where id=${route.id} and status in ('게시중','주요공지')`;
       // 없는 글이면 post=null → noindex.  상태코드는 200 을 유지한다: support.js 가 같은 주소를
       // 다시 fetch 해 원본 템플릿을 읽는데, 200 이 아니면 그 단계를 건너뛰기 때문.
     } catch (e) {

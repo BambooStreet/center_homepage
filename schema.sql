@@ -1,4 +1,4 @@
--- 서울아동청소년센터 홈페이지 스키마 (Neon Postgres)
+-- 서울아동청소년상담센터 홈페이지 스키마 (Neon Postgres)
 -- 실행: psql "$DATABASE_URL" -f schema.sql   또는 Neon 콘솔 SQL Editor에 붙여넣기
 
 create table if not exists posts (
@@ -6,7 +6,7 @@ create table if not exists posts (
   board      text not null,               -- '공지사항' | '행사안내' | '보도자료'
   title      text not null,
   body       text default '',
-  status     text default '게시중',        -- '게시중' | '임시저장'
+  status     text default '게시중',        -- '게시중' | '주요공지'(맨 앞 고정 + 메인 팝업) | '임시저장'
   views      int  default 0,
   created_at timestamptz default now(),
   updated_at timestamptz default now()

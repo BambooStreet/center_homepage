@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- SEO:START 메인(/) 기본값.  서브페이지는 api/page.js 가 이 구간을 페이지별 값으로 바꿔 내려준다.
      도메인이 바뀌면 이 구간의 주소 3곳과 robots.txt 를 고친다 (서브페이지·사이트맵은 canonical 주소를 따라간다). -->
-<title>서울아동청소년센터 | 아동·청소년 심리상담 전문기관</title>
+<title>서울아동청소년상담센터 | 아동·청소년 심리상담 전문기관</title>
 <meta name="description" content="아이와 청소년, 부모와 가족이 함께 성장하는 전문 심리상담센터입니다. 심리평가, 놀이·언어·인지학습 치료, 청소년 상담, 부모 및 가족상담을 운영합니다.">
 <link rel="canonical" href="https://center-homepage-sooty.vercel.app/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="서울아동청소년센터">
+<meta property="og:site_name" content="서울아동청소년상담센터">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="서울아동청소년센터 | 아동·청소년 심리상담 전문기관">
+<meta property="og:title" content="서울아동청소년상담센터 | 아동·청소년 심리상담 전문기관">
 <meta property="og:description" content="아이와 청소년, 부모와 가족이 함께 성장하는 전문 심리상담센터입니다. 심리평가, 놀이·언어·인지학습 치료, 청소년 상담, 부모 및 가족상담을 운영합니다.">
 <meta property="og:url" content="https://center-homepage-sooty.vercel.app/">
 <meta property="og:image" content="https://center-homepage-sooty.vercel.app/og-image.png">
@@ -29,6 +29,7 @@
 <script src="/menu.js"></script>
 <script src="/site-content.js"></script>
 <script src="/content-pages.js"></script>
+<script src="/people.js"></script>
 <script src="/seo.js"></script>
 <style>
 body{margin:0;background:#F5F8FB;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;color:#22303E;-webkit-font-smoothing:antialiased}
@@ -41,6 +42,12 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
 [data-navitem]:hover [data-dropdown]{display:block}
 /* ── 서브페이지 좌측메뉴(LNB) ── */
 [data-lnb]{position:sticky;top:100px}
+/* ── 전문가 소개 「경력 자세히 보기」 ── */
+[data-more] > summary{cursor:pointer;list-style:none;display:inline-block;font-size:13.5px;font-weight:700;color:#2168B4;border:1.5px solid #BFD6EC;padding:8px 18px;border-radius:20px}
+[data-more] > summary::-webkit-details-marker{display:none}
+[data-more] > summary::after{content:" +"}
+[data-more][open] > summary::after{content:" −"}
+[data-more] > summary:hover{background:#EAF3FB}
 </style>
 <style>
 /* ── 반응형 (모바일) ──
@@ -86,6 +93,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [style*="justify-content: space-between; gap: 32px"]{flex-wrap:wrap !important}
   [style*="justify-content: space-between; gap: 40px"]{flex-wrap:wrap !important}
   [style*="gap: 56px"]{gap:28px !important}
+  [data-eng]{display:none !important}
   /* 헤더: 로고 좌 / 아이콘 우, 햄버거 노출 */
   [style*="height: 76px"]{justify-content:space-between !important;gap:12px !important}
   [data-burger]{display:flex !important}
@@ -106,6 +114,10 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   [data-thead]{display:none !important}
   [style*="230px 1fr 1fr"]{grid-template-columns:1fr !important}
   [style*="230px 1fr 1fr"] > div{border-left:0 !important}
+  [style*="220px 250px 1fr"]{grid-template-columns:1fr !important}
+  [style*="220px 250px 1fr"] > div{border-left:0 !important}
+  [style*="220px 250px 1fr"] > div + div{padding-top:0 !important}
+  [style*="repeat(5, 1fr)"]{grid-template-columns:repeat(2,1fr) !important}
 }
 </style>
 </helmet>
@@ -125,8 +137,8 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <div onClick="{{ goHome }}" style="display:flex;align-items:center;gap:10px;cursor:pointer;flex:none">
       <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#2168B4,#3FB9A5);display:flex;align-items:center;justify-content:center;color:#FFFFFF;font-weight:800;font-size:15px">서</div>
       <div>
-        <div style="font-size:17px;font-weight:800;color:#17385E;letter-spacing:-0.3px">서울아동청소년센터</div>
-        <div style="font-size:10.5px;color:#7A8CA0;letter-spacing:1.5px">SEOUL CHILD &amp; YOUTH CENTER</div>
+        <div style="font-size:17px;font-weight:800;color:#17385E;letter-spacing:-0.3px">서울아동청소년상담센터</div>
+        <div data-eng style="font-size:8.5px;color:#7A8CA0;letter-spacing:0;white-space:nowrap">SEOUL CHILD &amp; ADOLESCENT COUNSELING CENTER</div>
       </div>
     </div>
     <nav data-nav data-open="{{ navOpen }}" style="display:flex;gap:4px;flex:1;justify-content:center">
@@ -205,6 +217,9 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <div style="border-top:2px solid #17385E">
       <sc-for list="{{ notices }}" as="n" hint-placeholder-count="5">
         <div onClick="{{ n.onClick }}" style="display:flex;align-items:center;gap:14px;padding:16px 6px;border-bottom:1px solid #EDF2F7;cursor:pointer" style-hover="background:#F8FBFD">
+          <sc-if value="{{ n.pinned }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:11px;font-weight:800;color:#FFFFFF;background:#C94F44;padding:4px 10px;border-radius:10px;flex:none">주요공지</span>
+          </sc-if>
           <sc-if value="{{ n.isNew }}" hint-placeholder-val="{{ false }}">
             <span style="font-size:10.5px;font-weight:800;color:#FFFFFF;background:#3FB9A5;padding:3px 8px;border-radius:9px;flex:none">NEW</span>
           </sc-if>
@@ -353,14 +368,14 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 본문 -->
     <div style="min-width:0">
 
-    <!-- 01-1 인사말 (원고: docs/홈페이지 내용.pdf) -->
+    <!-- 01-1 인사말 (원고: docs/홈페이지 내용_수정2.pdf) -->
     <sc-if value="{{ showGreeting }}" hint-placeholder-val="{{ true }}">
       <!-- 센터 요청(2026-11): 인용 문구 블록을 본문 위에 가로로 두는 상하 배치 -->
       <div>
         <div style="background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:20px;padding:36px 40px;color:#FFFFFF;margin-bottom:40px">
           <div style="font-size:34px;line-height:1;color:#8FE3D5;margin-bottom:10px">&ldquo;</div>
           <div style="font-size:21px;font-weight:700;line-height:1.6;letter-spacing:-0.3px;text-wrap:pretty">마음의 회복은 성장의 시작이며,<br>자신을 이해하는 것은 더 나은 삶을 향한 첫걸음입니다.</div>
-          <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.22);font-size:14px;color:#C4D4E6">서울아동청소년센터</div>
+          <div style="margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.22);font-size:14px;color:#C4D4E6">서울아동청소년상담센터</div>
         </div>
         <div>
           <div style="font-size:13px;font-weight:700;color:#3FB9A5;letter-spacing:2px;margin-bottom:12px">{{ greetingEyebrow }}</div>
@@ -370,7 +385,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
               <p style="margin:0">{{ gp }}</p>
             </sc-for>
           </div>
-          <div style="margin-top:28px;font-size:15px;font-weight:700;color:#17385E">서울아동청소년센터</div>
+          <div style="margin-top:28px;font-size:15px;font-weight:700;color:#17385E">서울아동청소년상담센터</div>
         </div>
       </div>
     </sc-if>
@@ -413,45 +428,54 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
             </div>
             <div style="padding-bottom:40px">
               <sc-for list="{{ hy.items }}" as="hi" hint-placeholder-count="2">
-                <div style="font-size:15px;color:#44546A;line-height:1.7;margin-bottom:6px"><b style="color:#17385E;margin-right:8px">{{ hi.mm }}</b>{{ hi.text }}</div>
+                <div style="font-size:15px;color:#44546A;line-height:1.7;margin-bottom:6px"><b style="color:#17385E">{{ hi.mm }}</b>{{ hi.text }}</div>
               </sc-for>
             </div>
           </div>
         </sc-for>
-        <div style="margin-top:8px;font-size:13px;color:#9AAABB;text-align:center">{{ historyNote }}</div>
       </div>
     </sc-if>
 
     <sc-if value="{{ showPeople }}" hint-placeholder-val="{{ false }}">
-      <!-- 전문가 소개 : 센터 요청(2026-11)으로 인물 사진 없이 자격·담당 영역만 소개한다.
-           실명·경력은 센터 원고 입고 후 site-content.js 의 experts 를 교체. -->
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
-        <sc-for list="{{ experts }}" as="ex" hint-placeholder-count="6">
-          <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:18px;padding:26px 24px" style-hover="border-color:#3FB9A5;box-shadow:0 10px 24px rgba(23,56,94,0.08)">
-            <div style="display:inline-block;background:{{ ex.bg }};color:{{ ex.fg }};font-size:12px;font-weight:800;padding:5px 12px;border-radius:14px;margin-bottom:14px">{{ ex.role }}</div>
-            <div style="font-size:16.5px;font-weight:800;color:#17385E;margin-bottom:8px">{{ ex.field }}</div>
-            <p style="margin:0 0 16px;font-size:13.5px;line-height:1.7;color:#5A6B7C;text-wrap:pretty">{{ ex.desc }}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:6px">
-              <sc-for list="{{ ex.quals }}" as="q" hint-placeholder-count="3">
-                <span style="font-size:12px;color:#44546A;background:#F2F6FA;border:1px solid #E3EAF1;padding:5px 10px;border-radius:12px">{{ q }}</span>
+      <!-- 전문가 소개 : 원고는 people.js.  센터 요청(2026-11)으로 인물 사진은 싣지 않는다. -->
+      <div style="display:flex;flex-direction:column;gap:22px">
+        <sc-for list="{{ experts }}" as="ex" hint-placeholder-count="5">
+          <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:20px;padding:30px 32px">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:18px;margin-bottom:20px;border-bottom:1px solid #EDF2F7">
+              <h2 style="margin:0;font-size:22px;font-weight:800;color:#17385E">{{ ex.name }}</h2>
+              <span style="background:{{ ex.bg }};color:{{ ex.fg }};font-size:12.5px;font-weight:800;padding:5px 13px;border-radius:14px">{{ ex.role }}</span>
+              <span style="font-size:14px;color:#5A6B7C">{{ ex.field }}</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+              <sc-for list="{{ ex.main }}" as="xm" hint-placeholder-count="2">
+              <div>
+                <div style="font-size:13px;font-weight:800;color:{{ ex.fg }};margin-bottom:10px">{{ xm.title }}</div>
+                <div style="display:flex;flex-direction:column;gap:7px">
+                  <sc-for list="{{ xm.items }}" as="xi" hint-placeholder-count="4">
+                    <div style="display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.65;color:#44546A"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:#B9CBDE;margin-top:9px"></span><span style="min-width:0;overflow-wrap:anywhere">{{ xi }}</span></div>
+                  </sc-for>
+                </div>
+              </div>
               </sc-for>
             </div>
-          </div>
-        </sc-for>
-      </div>
-      <div style="margin-top:18px;font-size:13px;color:#9AAABB">※ 상담사별 성명·경력은 센터 확인 후 추가될 예정입니다.</div>
-
-      <!-- 팀 구성 -->
-      <h2 style="margin:48px 0 20px;font-size:21px;font-weight:800;color:#17385E">팀 구성</h2>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:22px">
-        <sc-for list="{{ orgTeams }}" as="og" hint-placeholder-count="3">
-          <div style="border:1px solid #DCE6EF;border-radius:16px;overflow:hidden">
-            <div style="background:{{ og.bg }};color:#FFFFFF;font-size:15.5px;font-weight:800;text-align:center;padding:14px">{{ og.team }}</div>
-            <div style="padding:18px 22px;display:flex;flex-direction:column;gap:9px">
-              <sc-for list="{{ og.duties }}" as="dt" hint-placeholder-count="3">
-                <div style="font-size:13.5px;color:#5A6B7C;display:flex;gap:8px;align-items:center"><span style="width:5px;height:5px;border-radius:50%;background:#3FB9A5;flex:none"></span>{{ dt }}</div>
-              </sc-for>
-            </div>
+            <details data-more style="margin-top:22px">
+              <summary>경력 자세히 보기</summary>
+              <div style="display:flex;flex-direction:column;gap:24px;margin-top:22px;padding-top:22px;border-top:1px solid #EDF2F7">
+                <sc-for list="{{ ex.more }}" as="xo" hint-placeholder-count="2">
+                <div>
+                <div style="font-size:13px;font-weight:800;color:{{ ex.fg }};margin-bottom:10px">{{ xo.title }}</div>
+                <div style="display:flex;flex-direction:column;gap:7px">
+                  <sc-for list="{{ xo.items }}" as="xj" hint-placeholder-count="4">
+                    <div style="display:flex;gap:9px;align-items:flex-start;font-size:14px;line-height:1.65;color:#44546A"><span style="flex:none;width:5px;height:5px;border-radius:50%;background:#B9CBDE;margin-top:9px"></span><span style="min-width:0;overflow-wrap:anywhere">{{ xj }}</span></div>
+                  </sc-for>
+                </div>
+              </div>
+                </sc-for>
+                <sc-if value="{{ ex.hasBooks }}" hint-placeholder-val="{{ false }}">
+                  <div onClick="{{ goBooks }}" style="align-self:flex-start;font-size:13.5px;font-weight:700;color:#2168B4;cursor:pointer" style-hover="text-decoration:underline">저서 · 역서 보기 →</div>
+                </sc-if>
+              </div>
+            </details>
           </div>
         </sc-for>
       </div>
@@ -460,12 +484,13 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <sc-if value="{{ showDirections }}" hint-placeholder-val="{{ false }}">
       <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start">
         <div style="height:440px;border-radius:20px;overflow:hidden;position:relative;border:1px solid #DCE6EF">
-          <iframe title="센터 위치 지도" src="https://www.google.com/maps?q=37.5017830,127.0111450(%EC%84%9C%EC%9A%B8%EC%95%84%EB%8F%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%84%BC%ED%84%B0)&z=17&output=embed" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+          <iframe title="센터 위치 지도" src="https://www.google.com/maps?q=37.5017830,127.0111450(%EC%84%9C%EC%9A%B8%EC%95%84%EB%8F%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%83%81%EB%8B%B4%EC%84%BC%ED%84%B0)&z=17&output=embed" style="position:absolute;inset:0;width:100%;height:100%;border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
         </div>
         <div style="display:flex;flex-direction:column;gap:18px">
           <div style="background:#EAF3FB;border-radius:16px;padding:26px 28px">
             <div style="font-size:13px;font-weight:800;color:#2168B4;margin-bottom:8px">주소</div>
-            <div style="font-size:15.5px;font-weight:600;color:#17385E;line-height:1.6">서울특별시 서초구 서초중앙로33길 6-6<br>신청담빌딩 501호 · 서울아동청소년센터</div>
+            <div style="font-size:15.5px;font-weight:600;color:#17385E;line-height:1.6">서울특별시 서초구 서초중앙로33길 6-6<br>신청담빌딩 501호 · 서울아동청소년상담센터</div>
+            <a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%84%9C%EC%B4%88%EC%A4%91%EC%95%99%EB%A1%9C33%EA%B8%B8%206-6" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:14px;background:#2FA490;color:#FFFFFF;font-size:13.5px;font-weight:700;padding:9px 18px;border-radius:20px;text-decoration:none" style-hover="background:#268A79">네이버 지도로 보기 ↗</a>
           </div>
           <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:16px;padding:26px 28px">
             <div style="font-size:13px;font-weight:800;color:#2FA490;margin-bottom:10px">대중교통</div>
@@ -473,13 +498,13 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           </div>
           <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:16px;padding:26px 28px">
             <div style="font-size:13px;font-weight:800;color:#B07A2A;margin-bottom:10px">이용 시간</div>
-            <div style="font-size:14px;color:#5A6B7C;line-height:1.9">월~금(평일) 10:00 – 19:00<br>토요일 10:00 – 15:00<br>일요일·공휴일 휴무</div>
+            <div style="font-size:14px;color:#5A6B7C;line-height:1.9">월~금(평일) 10:00 – 18:00<br>토요일 10:00 – 15:00<br>일요일·공휴일 휴무</div>
           </div>
         </div>
       </div>
     </sc-if>
 
-    <!-- 01-2 센터 소개 (원고: docs/홈페이지 내용.pdf) -->
+    <!-- 01 센터 소개 (원고: docs/홈페이지 내용_수정2.pdf) -->
     <sc-if value="{{ showIntro }}" hint-placeholder-val="{{ false }}">
       <div style="background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:22px;padding:46px 44px;color:#FFFFFF;margin-bottom:38px">
         <h2 style="margin:0;font-size:30px;font-weight:800;line-height:1.45;letter-spacing:-0.5px;text-wrap:pretty">마음을 이해하고, 가능성을 발견하며,<br>함께 성장합니다.</h2>
@@ -500,11 +525,11 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         </sc-for>
       </div>
 
-      <!-- 센터의 기록 : 기관 사진 · 협약증서 · 발간 도서 (센터 요청 2026-11)
+      <!-- 센터의 기록 : 기관 사진 · 협약증서 (센터 요청 2026-11).  발간 도서는 '책 소개' 페이지로 옮김
            이미지는 /admin > 이미지 관리에서 슬롯별로 올리고, 캡션은 site-content.js 의 galleryGroups. -->
       <div style="margin-top:56px;border-top:1px solid #E3EAF1;padding-top:44px">
         <h2 style="margin:0 0 6px;font-size:23px;font-weight:800;color:#17385E">센터의 기록</h2>
-        <p style="margin:0 0 30px;font-size:14.5px;color:#5A6B7C">센터의 공간, 기관과 맺은 협약, 그동안 펴낸 자료입니다.</p>
+        <p style="margin:0 0 30px;font-size:14.5px;color:#5A6B7C">센터의 공간과 기관과 맺은 협약입니다.</p>
         <sc-for list="{{ galleryGroups }}" as="gg" hint-placeholder-count="3">
           <div style="margin-bottom:38px">
             <div style="display:flex;align-items:baseline;gap:12px;margin-bottom:14px">
@@ -538,8 +563,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           </div>
           <div style="padding:24px 26px 26px">
             <h3 style="margin:0 0 8px;font-size:18px;font-weight:800;color:#17385E">{{ rm.name }}</h3>
-            <p style="margin:0 0 14px;font-size:13.5px;line-height:1.65;color:#5A6B7C;text-wrap:pretty">{{ rm.desc }}</p>
-            <div style="font-size:12.5px;color:#7A8CA0"><b style="color:#3FB9A5">주요 대상</b> · {{ rm.target }}</div>
+            <p style="margin:0;font-size:13.5px;line-height:1.65;color:#5A6B7C;text-wrap:pretty">{{ rm.desc }}</p>
           </div>
         </div>
       </sc-for>
@@ -598,7 +622,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <!-- 센터 소식 -->
     <sc-if value="{{ showNews }}" hint-placeholder-val="{{ false }}">
       <div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:32px;gap:20px">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:32px;gap:20px">
       <div style="display:flex;gap:10px">
         <sc-for list="{{ newsTabs }}" as="nt" hint-placeholder-count="3">
           <div onClick="{{ nt.onClick }}" style="padding:11px 24px;border-radius:22px;font-size:14.5px;font-weight:700;cursor:pointer;background:{{ nt.bg }};color:{{ nt.color }};border:1.5px solid {{ nt.border }}">{{ nt.label }}</div>
@@ -631,18 +655,23 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       </div>
     </sc-if>
 
-    <!-- 04 집중 프로그램 : 구성안 표(특화 영역 / 프로그램 구성) 그대로 -->
+    <!-- 04 집중 프로그램 : 수정본 표(구분 / 프로그램 / 핵심 초점 / 주요 구성 요소) -->
     <sc-if value="{{ showIntensive }}" hint-placeholder-val="{{ false }}">
       <div>
         <p style="margin:0 0 26px;font-size:15.5px;line-height:1.85;color:#44546A;text-wrap:pretty">아이가 겪는 어려움은 한 가지 방법만으로 풀리지 않습니다. 집중 프로그램은 평가와 상담·치료, 부모 지원을 특화 영역별로 묶어 제공합니다.</p>
         <div style="border:1px solid #DCE6EF;border-radius:16px;overflow:hidden">
-          <div data-thead style="display:grid;grid-template-columns:250px 1fr;background:#17385E;color:#FFFFFF;font-size:14px;font-weight:800">
-            <div style="padding:15px 22px">특화 영역</div>
-            <div style="padding:15px 22px;border-left:1px solid rgba(255,255,255,0.18)">프로그램 구성</div>
+          <div data-thead style="display:grid;grid-template-columns:220px 250px 1fr;background:#17385E;color:#FFFFFF;font-size:14px;font-weight:800">
+            <div style="padding:15px 22px">프로그램</div>
+            <div style="padding:15px 22px;border-left:1px solid rgba(255,255,255,0.18)">핵심 초점</div>
+            <div style="padding:15px 22px;border-left:1px solid rgba(255,255,255,0.18)">주요 구성 요소</div>
           </div>
-          <sc-for list="{{ intensivePrograms }}" as="ipg" hint-placeholder-count="14">
-            <div style="display:grid;grid-template-columns:250px 1fr;border-top:1px solid #EDF2F7;background:#FFFFFF" style-hover="background:#F8FBFD">
-              <div style="padding:16px 22px;font-size:14.5px;font-weight:700;color:#17385E">{{ ipg.area }}</div>
+          <sc-for list="{{ intensivePrograms }}" as="ipg" hint-placeholder-count="13">
+            <div style="display:grid;grid-template-columns:220px 250px 1fr;border-top:1px solid #EDF2F7;background:#FFFFFF" style-hover="background:#F8FBFD">
+              <div style="padding:16px 22px">
+                <div style="font-size:12px;font-weight:800;color:{{ ipg.fg }};margin-bottom:4px">{{ ipg.cat }}</div>
+                <div style="font-size:14.5px;font-weight:700;color:#17385E">{{ ipg.area }}</div>
+              </div>
+              <div style="padding:16px 22px;font-size:14px;line-height:1.7;font-weight:600;color:#44546A;border-left:1px solid #EDF2F7;text-wrap:pretty">{{ ipg.focus }}</div>
               <div style="padding:16px 22px;font-size:14px;line-height:1.7;color:#5A6B7C;border-left:1px solid #EDF2F7;text-wrap:pretty">{{ ipg.items }}</div>
             </div>
           </sc-for>
@@ -679,12 +708,11 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       <div>
         <div style="display:flex;flex-direction:column;gap:14px">
           <sc-for list="{{ processDetail }}" as="pd" hint-placeholder-count="5">
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0;background:#FFFFFF;border:1px solid #DCE6EF;border-radius:16px;padding:24px 28px" style-hover="border-color:#3FB9A5">
-              <div style="display:flex;gap:18px;align-items:flex-start">
+            <div style="display:grid;grid-template-columns:340px 1fr;gap:18px;background:#FFFFFF;border:1px solid #DCE6EF;border-radius:16px;padding:24px 28px" style-hover="border-color:#3FB9A5">
+              <div style="display:flex;gap:18px;align-items:center">
                 <div style="flex:none;width:46px;height:46px;border-radius:14px;background:#EAF3FB;color:#2168B4;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center">{{ pd.no }}</div>
                 <div>
-                  <div style="font-size:17px;font-weight:800;color:#17385E;margin-bottom:4px">{{ pd.title }}</div>
-                  <div style="font-size:12.5px;font-weight:700;color:#3FB9A5">{{ pd.who }}</div>
+                  <div style="font-size:16.5px;font-weight:800;color:#17385E;line-height:1.45;text-wrap:pretty">{{ pd.title }}</div>
                 </div>
               </div>
               <p style="margin:0;font-size:14.5px;line-height:1.8;color:#5A6B7C;text-wrap:pretty">{{ pd.desc }}</p>
@@ -734,6 +762,9 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           <sc-for list="{{ noticeList }}" as="nc" hint-placeholder-count="6">
             <div onClick="{{ nc.onClick }}" style="display:flex;align-items:center;gap:18px;padding:20px 10px;border-bottom:1px solid #EDF2F7;cursor:pointer" style-hover="background:#F8FBFD">
               <span style="flex:none;font-size:12px;font-weight:700;color:{{ nc.fg }};background:{{ nc.bg }};padding:5px 13px;border-radius:12px">{{ nc.cat }}</span>
+              <sc-if value="{{ nc.pinned }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size:11px;font-weight:800;color:#FFFFFF;background:#C94F44;padding:4px 10px;border-radius:10px;flex:none">주요공지</span>
+          </sc-if>
               <div style="flex:1;min-width:0;display:flex;align-items:center;gap:10px">
                 <span style="font-size:15.5px;font-weight:600;color:#22303E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ nc.title }}</span>
                 <sc-if value="{{ nc.isNew }}" hint-placeholder-val="{{ false }}">
@@ -744,45 +775,35 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
             </div>
           </sc-for>
         </div>
-        <div style="margin-top:18px;font-size:13px;color:#9AAABB">※ 공지사항은 센터 관리자 화면에서 직접 등록·수정할 수 있습니다.</div>
       </div>
     </sc-if>
 
     <!-- 상담 신청 (구 '상담·문의 안내') -->
     <sc-if value="{{ showApply }}" hint-placeholder-val="{{ false }}">
       <div>
-    <!-- 이용 절차 -->
-    <h2 style="margin:0 0 22px;font-size:21px;font-weight:800;color:#17385E">상담 이용 절차</h2>
-    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:52px">
-      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="4">
-        <div style="background:#EAF3FB;border-radius:16px;padding:24px;position:relative">
-          <div style="font-size:12px;font-weight:800;color:#3FB9A5;letter-spacing:1px;margin-bottom:8px">STEP {{ st.no }}</div>
-          <div style="font-size:16.5px;font-weight:800;color:#17385E;margin-bottom:6px">{{ st.title }}</div>
-          <div style="font-size:13px;line-height:1.6;color:#5A6B7C">{{ st.desc }}</div>
-        </div>
-      </sc-for>
-    </div>
+    <h2 style="margin:0 0 14px;font-size:26px;font-weight:800;color:#17385E;line-height:1.45;letter-spacing:-0.4px;text-wrap:pretty">{{ applyTitle }}</h2>
+    <p style="margin:0 0 36px;font-size:15.5px;line-height:1.9;color:#44546A;text-wrap:pretty">{{ applyLead }}</p>
     <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:44px;align-items:start">
       <!-- 연락처 안내 -->
       <div style="background:#FFFFFF;border:1px solid #DCE6EF;border-radius:20px;padding:38px 40px">
-        <h2 style="margin:0 0 22px;font-size:21px;font-weight:800;color:#17385E">센터 연락처</h2>
+        <h2 style="margin:0 0 22px;font-size:21px;font-weight:800;color:#17385E">신청 방법</h2>
         <div style="display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #EDF2F7">
-          <div style="width:44px;height:44px;border-radius:12px;background:#E6F6F3;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#2FA490;flex:none">전화</div>
+          <div style="width:44px;height:44px;border-radius:12px;background:#E6F6F3;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#2FA490;flex:none"><img src="{{ icPhone }}" width="22" height="22" alt="" style="display:block"></div>
           <div>
-            <div style="font-size:13px;color:#7A8CA0;margin-bottom:3px">대표전화</div>
+            <div style="font-size:13px;color:#7A8CA0;margin-bottom:3px">전화 문의</div>
             <a href="tel:0234777942" style="font-size:20px;font-weight:800;color:#17385E;letter-spacing:-0.3px;text-decoration:none">02-3477-7942</a>
-            <div style="font-size:13px;color:#5A6B7C;margin-top:3px">월~금(평일) 10:00 – 19:00 · 토요일 10:00 – 15:00 · 일요일·공휴일 휴무</div>
+            <div style="font-size:13px;color:#5A6B7C;margin-top:3px">월~금(평일) 10:00 – 18:00 · 토요일 10:00 – 15:00 · 일요일·공휴일 휴무</div>
           </div>
         </div>
         <div style="display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #EDF2F7">
-          <div style="width:44px;height:44px;border-radius:12px;background:#EAF3FB;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#2168B4;flex:none">메일</div>
+          <div style="width:44px;height:44px;border-radius:12px;background:#EAF3FB;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#2168B4;flex:none"><img src="{{ icChat }}" width="22" height="22" alt="" style="display:block"></div>
           <div>
-            <div style="font-size:13px;color:#7A8CA0;margin-bottom:3px">이메일</div>
-            <div style="font-size:16px;font-weight:700;color:#17385E">info@seoulchild.com</div>
+            <div style="font-size:13px;color:#7A8CA0;margin-bottom:3px">카카오톡 채널 문의</div>
+            <div style="font-size:16px;font-weight:700;color:#17385E">[서울아동청소년상담센터] 검색 후 1:1 채팅 남기기</div>
           </div>
         </div>
         <div style="display:flex;gap:16px;padding:18px 0">
-          <div style="width:44px;height:44px;border-radius:12px;background:#FBF1E1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#B07A2A;flex:none">방문</div>
+          <div style="width:44px;height:44px;border-radius:12px;background:#FBF1E1;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#B07A2A;flex:none"><img src="{{ icPin }}" width="22" height="22" alt="" style="display:block"></div>
           <div>
             <div style="font-size:13px;color:#7A8CA0;margin-bottom:3px">오시는 길</div>
             <div style="font-size:16px;font-weight:700;color:#17385E">서울특별시 서초구 서초중앙로33길 6-6 신청담빌딩 501호</div>
@@ -795,8 +816,29 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         <div style="background:#E6F6F3;border-radius:20px;padding:30px 32px">
           <h3 style="margin:0 0 12px;font-size:17px;font-weight:800;color:#17385E">전화로 편하게 문의하세요</h3>
           <a href="tel:0234777942" style="display:block;font-size:27px;font-weight:800;color:#2FA490;letter-spacing:-0.3px;margin-bottom:10px;text-decoration:none">02-3477-7942</a>
-          <div style="font-size:13.5px;line-height:1.7;color:#5A6B7C">월~금 10:00 – 19:00<br>토요일 10:00 – 15:00<br>일요일·공휴일 휴무</div>
+          <div style="font-size:13.5px;line-height:1.7;color:#5A6B7C">월~금 10:00 – 18:00<br>토요일 10:00 – 15:00<br>일요일·공휴일 휴무</div>
         </div>
+        <div onClick="{{ goProcess }}" style="border:1.5px solid #BFD6EC;color:#2168B4;text-align:center;font-size:14px;font-weight:700;padding:13px 24px;border-radius:24px;cursor:pointer" style-hover="background:#2168B4;color:#FFFFFF">상담 절차 보기</div>
+        <div onClick="{{ goPrograms }}" style="border:1.5px solid #BFD6EC;color:#2168B4;text-align:center;font-size:14px;font-weight:700;padding:13px 24px;border-radius:24px;cursor:pointer" style-hover="background:#2168B4;color:#FFFFFF">나에게 맞는 프로그램 알아보기</div>
+      </div>
+    </div>
+    <!-- 신청 전 참고 · 긴급 위기 안내 -->
+    <h2 style="margin:44px 0 16px;font-size:21px;font-weight:800;color:#17385E">신청 전 참고해 주세요</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <sc-for list="{{ applyNotes }}" as="an" hint-placeholder-count="2">
+        <div style="background:#F8FBFD;border:1px solid #E3EAF1;border-radius:16px;padding:22px 24px">
+          <div style="font-size:15px;font-weight:800;color:#17385E;margin-bottom:6px">{{ an.title }}</div>
+          <div style="font-size:14px;line-height:1.75;color:#5A6B7C;text-wrap:pretty">{{ an.desc }}</div>
+        </div>
+      </sc-for>
+    </div>
+    <div style="margin-top:16px;background:#FCEDEB;border:1px solid #F3C9C4;border-radius:16px;padding:24px 26px">
+      <div style="font-size:15px;font-weight:800;color:#C94F44;margin-bottom:6px">긴급 위기 안내</div>
+      <div style="font-size:14px;line-height:1.75;color:#8A3C34;text-wrap:pretty">자해·자살 등 즉각적인 안전 확보가 필요한 위기 상황일 경우, 아래 번호로 먼저 연락해 주세요.</div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:14px">
+        <sc-for list="{{ applyCrisis }}" as="cr" hint-placeholder-count="4">
+          <a href="{{ cr.href }}" style="background:#FFFFFF;border:1px solid #F3C9C4;border-radius:12px;padding:10px 16px;font-size:13.5px;color:#8A3C34;text-decoration:none">{{ cr.label }} <b style="font-size:15.5px;color:#C94F44">{{ cr.tel }}</b></a>
+        </sc-for>
       </div>
     </div>
     <!-- 오시는 길 지도 -->
@@ -804,7 +846,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       <h2 style="margin:0 0 6px;font-size:21px;font-weight:800;color:#17385E">오시는 길</h2>
       <p style="margin:0 0 20px;font-size:14.5px;color:#5A6B7C">서울특별시 서초구 서초중앙로33길 6-6 신청담빌딩 501호</p>
       <div style="border-radius:20px;overflow:hidden;border:1px solid #DCE6EF;box-shadow:0 8px 24px rgba(23,56,94,0.08)">
-        <iframe title="센터 위치 지도" src="https://www.google.com/maps?q=37.5017830,127.0111450(%EC%84%9C%EC%9A%B8%EC%95%84%EB%8F%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%84%BC%ED%84%B0)&z=17&output=embed" width="100%" height="420" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <iframe title="센터 위치 지도" src="https://www.google.com/maps?q=37.5017830,127.0111450(%EC%84%9C%EC%9A%B8%EC%95%84%EB%8F%99%EC%B2%AD%EC%86%8C%EB%85%84%EC%83%81%EB%8B%B4%EC%84%BC%ED%84%B0)&z=17&output=embed" width="100%" height="420" style="border:0;display:block" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
       </div>
     </div>
       </div>
@@ -840,6 +882,15 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
             </div>
           </sc-for>
         </div>
+
+        <sc-if value="{{ docHasExtra }}" hint-placeholder-val="{{ false }}">
+        <h3 style="margin:40px 0 16px;font-size:19px;font-weight:800;color:#17385E">{{ docExtraTitle }}</h3>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+          <sc-for list="{{ docExtra }}" as="de" hint-placeholder-count="3">
+            <div style="background:#E6F6F3;border-radius:14px;padding:18px 20px;font-size:14px;font-weight:600;line-height:1.7;color:#17385E;text-wrap:pretty">{{ de }}</div>
+          </sc-for>
+        </div>
+        </sc-if>
 
         <div style="margin-top:40px;background:linear-gradient(135deg,#17385E,#1B6B77);border-radius:18px;padding:28px 32px;color:#FFFFFF;font-size:16px;font-weight:700;line-height:1.7;text-wrap:pretty">{{ docOutro }}</div>
 
@@ -881,8 +932,8 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
           <sc-for list="{{ docPrograms }}" as="tg" hint-placeholder-count="5">
             <div style="display:grid;grid-template-columns:230px 1fr 1fr;border-top:1px solid #EDF2F7;background:#FFFFFF" style-hover="background:#F8FBFD">
               <div style="padding:16px 20px;font-size:14px;font-weight:700;color:#17385E">{{ tg.name }}</div>
-              <div style="padding:16px 20px;font-size:13.5px;line-height:1.7;color:#5A6B7C;border-left:1px solid #EDF2F7;text-wrap:pretty">{{ tg.target }}</div>
-              <div style="padding:16px 20px;font-size:13.5px;line-height:1.7;color:#5A6B7C;border-left:1px solid #EDF2F7;text-wrap:pretty">{{ tg.goal }}</div>
+              <div style="padding:16px 20px;font-size:13.5px;line-height:1.7;color:#5A6B7C;border-left:1px solid #EDF2F7;white-space:pre-line;text-wrap:pretty">{{ tg.target }}</div>
+              <div style="padding:16px 20px;font-size:13.5px;line-height:1.7;color:#5A6B7C;border-left:1px solid #EDF2F7;white-space:pre-line;text-wrap:pretty">{{ tg.goal }}</div>
             </div>
           </sc-for>
         </div>
@@ -897,6 +948,40 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
         <div style="margin-top:22px;display:flex;justify-content:flex-end">
           <div onClick="{{ goApply }}" style="background:#2168B4;color:#FFFFFF;font-size:14px;font-weight:700;padding:12px 26px;border-radius:22px;cursor:pointer" style-hover="background:#17385E">상담 신청·문의</div>
         </div>
+      </div>
+    </sc-if>
+
+    <!-- 책 소개 : 목록은 people.js 의 books, 표지는 /admin > 이미지 관리(book-0~4) -->
+    <sc-if value="{{ showBooks }}" hint-placeholder-val="{{ false }}">
+      <div>
+        <p style="margin:0 0 32px;font-size:15.5px;line-height:1.85;color:#44546A;text-wrap:pretty">센터 전문가들이 쓰고, 옮기고, 감수한 책입니다.</p>
+        <h2 style="margin:0 0 18px;font-size:21px;font-weight:800;color:#17385E">{{ booksFeaturedTitle }}</h2>
+        <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px">
+          <sc-for list="{{ booksFeatured }}" as="bf" hint-placeholder-count="5">
+            <div>
+              <div style="aspect-ratio:3/4;border-radius:12px;overflow:hidden;position:relative;border:1px solid #DCE6EF;background:#F2F6FA">
+                <image-slot id="{{ bf.slot }}" shape="rect" placeholder="책 표지" style="position:absolute;inset:0;width:100%;height:100%"></image-slot>
+              </div>
+              <div style="margin-top:12px;font-size:14.5px;font-weight:800;color:#17385E;line-height:1.45;text-wrap:pretty">{{ bf.title }}</div>
+              <div style="margin-top:4px;font-size:12.5px;color:#7A8CA0">{{ bf.by }} · {{ bf.meta }}</div>
+              <div style="margin-top:4px;font-size:12.5px;font-weight:700;color:#2FA490;line-height:1.5">{{ bf.note }}</div>
+            </div>
+          </sc-for>
+        </div>
+        <sc-for list="{{ booksGroups }}" as="bg" hint-placeholder-count="4">
+          <div style="margin-top:44px">
+            <h2 style="margin:0 0 14px;font-size:19px;font-weight:800;color:#17385E">{{ bg.title }}</h2>
+            <div style="border-top:2px solid #17385E">
+              <sc-for list="{{ bg.items }}" as="bi" hint-placeholder-count="4">
+                <div style="display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline;padding:15px 8px;border-bottom:1px solid #EDF2F7">
+                  <span style="flex:1 1 260px;font-size:15px;font-weight:700;color:#22303E;line-height:1.5">{{ bi.title }}</span>
+                  <span style="font-size:13.5px;color:#5A6B7C">{{ bi.by }}</span>
+                  <span style="font-size:13px;color:#7A8CA0">{{ bi.meta }}</span>
+                </div>
+              </sc-for>
+            </div>
+          </div>
+        </sc-for>
       </div>
     </sc-if>
 
@@ -953,8 +1038,8 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
   <div style="max-width:1200px;margin:0 auto;padding:44px 24px 36px">
     <div style="display:flex;justify-content:space-between;gap:40px;flex-wrap:wrap">
       <div>
-        <div style="font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:14px">서울아동청소년센터</div>
-        <div style="font-size:13.5px;line-height:1.9">서울특별시 서초구 서초중앙로33길 6-6 신청담빌딩 501호<br>대표전화 <a href="tel:0234777942" style="color:#B9CBDE;text-decoration:none">02-3477-7942</a><br>월~금 10:00 – 19:00 · 토요일 10:00 – 15:00 · 일요일·공휴일 휴무</div>
+        <div style="font-size:17px;font-weight:800;color:#FFFFFF;margin-bottom:14px">서울아동청소년상담센터</div>
+        <div style="font-size:13.5px;line-height:1.9">서울특별시 서초구 서초중앙로33길 6-6 신청담빌딩 501호<br>대표전화 <a href="tel:0234777942" style="color:#B9CBDE;text-decoration:none">02-3477-7942</a><br>월~금 10:00 – 18:00 · 토요일 10:00 – 15:00 · 일요일·공휴일 휴무</div>
       </div>
       <div style="display:flex;gap:56px">
         <div>
@@ -978,7 +1063,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
       </div>
     </div>
     <div style="border-top:1px solid rgba(255,255,255,0.14);margin-top:32px;padding-top:20px;display:flex;justify-content:space-between;font-size:12.5px;color:#8FA6C0">
-      <span>© 2026 Seoul Child &amp; Youth Center. All rights reserved.</span>
+      <span>© 2026 Seoul Child &amp; Adolescent Counseling Center. All rights reserved.</span>
       <div style="display:flex;gap:18px">
         <span style="cursor:pointer;font-weight:700;color:#D4E2F0" style-hover="color:#FFFFFF">개인정보처리방침</span>
         <span style="cursor:pointer" style-hover="color:#FFFFFF">이용약관</span>
@@ -997,7 +1082,7 @@ a{color:#2168B4;text-decoration:none}a:hover{color:#17385E;text-decoration:under
     <div style="padding:18px 24px 20px">
       <div style="font-size:13px;color:#5A6B7C;line-height:1.6;margin-bottom:14px">{{ popupBody }}</div>
       <div style="display:flex;gap:8px">
-        <div onClick="{{ goApply }}" style="flex:1;background:#2168B4;color:#FFFFFF;text-align:center;font-size:13.5px;font-weight:700;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#17385E">상담 신청하기</div>
+        <div onClick="{{ popupGo }}" style="flex:1;background:#2168B4;color:#FFFFFF;text-align:center;font-size:13.5px;font-weight:700;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#17385E">{{ popupCta }}</div>
         <div onClick="{{ closePopup }}" style="flex:1;border:1px solid #DCE6EF;color:#7A8CA0;text-align:center;font-size:13.5px;font-weight:600;padding:10px;border-radius:10px;cursor:pointer" style-hover="background:#F5F8FB">닫기</div>
       </div>
     </div>
@@ -1035,7 +1120,7 @@ function routePath(r) {
 
 class Component extends DCLogic {
   state = { route: routeFromPath(location.pathname), popupClosed: false, archiveTab: 0, newsTab: 0,
-            navOpen: false, remotePosts: null, remoteFiles: null, remoteBanner: null,
+            navOpen: false, remotePosts: null, postsLoaded: false, remoteFiles: null, remoteBanner: null,
             slots: {}, sns: [] };
   go(sec, sub, id) {
     var r = sec === 'home'
@@ -1062,7 +1147,7 @@ class Component extends DCLogic {
     // 관리자(admin)가 등록한 콘텐츠를 API에서 불러와 하드코딩 기본값 위에 덮어씀.
     // 실패 시(로컬 정적 미리보기 등) 조용히 무시하고 기본값 유지.
     const j = (u) => fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-    j('/api/posts').then((d) => { if (Array.isArray(d)) this.setState({ remotePosts: d }); });
+    j('/api/posts').then((d) => { this.setState(Array.isArray(d) ? { remotePosts: d, postsLoaded: true } : { postsLoaded: true }); });
     j('/api/files').then((d) => { if (Array.isArray(d)) this.setState({ remoteFiles: d }); });
     j('/api/banners?enabled=1').then((d) => {
       if (Array.isArray(d) && d.length) this.setState({ remoteBanner: d[0] });
@@ -1147,23 +1232,33 @@ class Component extends DCLogic {
     const boardOrder = ['공지사항', '행사안내', '보도자료'];
     const boardMeta = { '공지사항': ['공지', '#2168B4', '#EAF3FB'], '행사안내': ['행사', '#2FA490', '#E6F6F3'], '보도자료': ['보도', '#B07A2A', '#FBF1E1'] };
     // 목록 항목에 글 번호와 이동 동작을 함께 싣는다(제목을 누르면 상세로).
+    // 상태가 '주요공지'인 글은 api/posts.js 가 맨 앞에 정렬해 내려준다.
+    const PINNED = '주요공지';
     const postTarget = (b) => (b === '공지사항' ? 'notice' : 'news');
     const newsData = this.state.remotePosts
       ? boardOrder.map((b) => this.state.remotePosts
           .filter((p) => p.board === b)
           .map((p) => {
             const [cat, fg, bg] = boardMeta[b];
-            return { cat, fg, bg, isNew: isRecent(p.created_at), title: p.title, date: fmtDate(p.created_at),
+            return { cat, fg, bg, pinned: p.status === PINNED, isNew: isRecent(p.created_at), title: p.title, date: fmtDate(p.created_at),
                      id: p.id, onClick: go('guide', postTarget(b), String(p.id)) };
           }))
       : newsDataDefault;
     // 홈 '공지사항' 위젯: 공지사항 게시판 최신 5건
     const noticesDefault = C.noticesDefault || [];
     const notices = this.state.remotePosts
-      ? newsData[0].slice(0, 5).map((n) => ({ isNew: n.isNew, title: n.title, date: n.date, onClick: n.onClick }))
+      ? newsData[0].slice(0, 5).map((n) => ({ pinned: n.pinned, isNew: n.isNew, title: n.title, date: n.date, onClick: n.onClick }))
       : noticesDefault;
-    // 팝업: 활성 배너(메인 팝업 우선) → 팝업 문구 바인딩
+    // 메인 팝업: 가장 최근 '주요공지' 글 → 없으면 관리자가 켜 둔 팝업 배너 → 둘 다 없으면 띄우지 않는다.
+    // 공지를 읽어온 뒤에 띄워 배너가 잠깐 보였다 바뀌는 일을 막는다.
     const rb = this.state.remoteBanner;
+    const pinnedPost = (this.state.remotePosts || []).filter((p) => p.status === PINNED && boardMeta[p.board])[0];
+    const clip = (t, n) => { const x = String(t || '').replace(/\s+/g, ' ').trim(); return x.length > n ? x.slice(0, n) + '…' : x; };
+    const popup = !this.state.postsLoaded ? null
+      : pinnedPost ? { badge: '주요 공지', title: pinnedPost.title, body: clip(pinnedPost.body, 90), cta: '자세히 보기',
+                       go: go('guide', postTarget(pinnedPost.board), String(pinnedPost.id)) }
+      : rb ? { badge: rb.badge || '안내', title: rb.title || '', body: rb.body_text || '', cta: '상담 신청하기', go: go('guide', 'apply') }
+      : null;
 
     // ── 게시글 상세 (공지사항 · 센터 소식) ──
     const allPosts = this.state.remotePosts || [];
@@ -1199,7 +1294,10 @@ class Component extends DCLogic {
     const heroPhoto = heroSlot && heroSlot.u;
 
     // ── 전문가 소개 · 센터의 기록(갤러리) ──
-    const experts = C.experts || [];
+    const PP = window.SCYC_PEOPLE || {};
+    const experts = PP.experts || [];
+    const books = PP.books || {};
+    const apply = C.apply || {};
     const galleryGroups = (C.galleryGroups || []).map((g) => ({
       ...g,
       items: g.items.map((it) => ({ ...it, ph: g.title + ' 사진' }))
@@ -1242,6 +1340,7 @@ class Component extends DCLogic {
       showProcess: at('guide', 'process'),
       showFaq: at('guide', 'faq'),
       showNotice: atList('guide', 'notice'),
+      showBooks: at('guide', 'books'),
       showArchive: at('guide', 'archive'),
       showNews: atList('guide', 'news'),
       showPost: (atPost('guide', 'notice') || atPost('guide', 'news')) && !!curPost,
@@ -1264,7 +1363,8 @@ class Component extends DCLogic {
       hasLnb: lnbItems.length > 0,
       subCols: lnbItems.length > 0 ? '250px 1fr' : '1fr',
       lnbItems,
-      values: C.values, missions: C.missions, history: C.history, orgTeams: C.orgTeams,
+      values: C.values, missions: C.missions,
+      history: (C.history || []).map((h) => ({ ...h, items: h.items.map((it) => ({ ...it, mm: it.mm ? it.mm + '\u00a0\u00a0' : '' })) })),
       rooms: C.rooms, experts, galleryGroups,
       heroHasPhoto: !!heroPhoto, heroPhotoBg: heroPhoto ? 'url("' + heroPhoto + '")' : 'none',
       snsAccounts, snsPosts,
@@ -1276,7 +1376,10 @@ class Component extends DCLogic {
       greetingParas: (C.greeting || {}).paras || [],
       introParas: (C.intro || {}).paras || [],
       introPillars: (C.intro || {}).pillars || [],
-      historyNote: C.historyNote || '',
+      applyTitle: apply.title || '', applyLead: apply.lead || '', applyNotes: apply.notes || [], applyCrisis: apply.crisis || [],
+      booksFeaturedTitle: books.featuredTitle || '', booksFeatured: books.featured || [], booksGroups: books.groups || [],
+      icPhone: ic('phone', '#2FA490'), icChat: ic('chat', '#2168B4'), icPin: ic('pin', '#B07A2A'),
+      goBooks: go('guide', 'books'), goProcess: go('guide', 'process'),
       intensivePrograms: C.intensivePrograms || [],
       outreachPrograms: C.outreachPrograms || [],
       processDetail: C.processDetail || [], processNote: C.processNote || '',
@@ -1302,6 +1405,8 @@ class Component extends DCLogic {
       docAreas: doc ? (doc.areas || []) : [],
       docPrograms: doc ? (doc.programs || []) : [],
       docHasPrograms: !!(doc && doc.programs && doc.programs.length),
+      docExtraTitle: doc ? (doc.extraTitle || '') : '', docExtra: doc ? (doc.extra || []) : [],
+      docHasExtra: !!(doc && doc.extra && doc.extra.length),
       docHighlight: doc ? (doc.highlight || '') : '',
       docOutro: doc ? (doc.outro || '') : '',
       archiveIsVideo: arTab === 2, archiveIsList: arTab !== 2,
@@ -1315,7 +1420,7 @@ class Component extends DCLogic {
       })),
       goHome: go('home'), goPrograms: go('intensive'), goTherapy: go('therapy'), goApply: go('guide', 'apply'),
       therapyCards,
-      goAbout: go('about', 'greeting'), goDirections: go('about', 'directions'),
+      goAbout: go('about', 'intro'), goDirections: go('about', 'directions'),
       navItems,
       navOpen: this.state.navOpen ? 'true' : 'false',
       toggleNav: () => this.setState({ navOpen: !this.state.navOpen }),
@@ -1329,13 +1434,11 @@ class Component extends DCLogic {
       notices,
       events: C.events,
       partners: C.partners,
-      steps: C.steps,
       showDonation: this.props.showDonation ?? true,
-      // 팝업: 활성 배너가 있으면 그 문구, 없으면 기본 문구. showPopup prop이 꺼지면 숨김.
-      popupVisible: (this.props.showPopup ?? true) && !this.state.popupClosed && r.sec === 'home',
-      popupBadge: rb ? (rb.badge || '안내') : '모집 안내',
-      popupTitle: rb ? (rb.title || '') : '여름방학 사회성 그룹 프로그램 참가자 모집 중',
-      popupBody: rb ? (rb.body_text || '') : '초등 3–6학년 대상 · 7월 27일(월) 시작 · 선착순 8명 모집',
+      // 팝업 내용은 위 popup 에서 결정.  showPopup prop이 꺼지면 숨김.
+      popupVisible: (this.props.showPopup ?? true) && !this.state.popupClosed && r.sec === 'home' && !!popup,
+      popupBadge: popup ? popup.badge : '', popupTitle: popup ? popup.title : '', popupBody: popup ? popup.body : '',
+      popupCta: popup ? popup.cta : '', popupGo: popup ? popup.go : go('home'),
       closePopup: () => this.setState({ popupClosed: true })
     };
   }
